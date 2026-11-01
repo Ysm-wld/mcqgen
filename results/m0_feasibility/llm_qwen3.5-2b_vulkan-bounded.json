@@ -1,0 +1,144 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:25:45",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.2,
+    "python": "3.11.1"
+  },
+  "model": "qwen3.5-2b",
+  "backend": "vulkan",
+  "threads": null,
+  "gguf": "gguf/Qwen3.5-2B-Q4_K_M.gguf",
+  "schema": "MCQItemBounded",
+  "load_s": 2.1,
+  "mcq": [
+    {
+      "focus": "hub",
+      "wall_s": 24.7,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 320,
+      "prompt_tps": 213.8,
+      "gen_tokens": 285,
+      "gen_tps": 12.2,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port, so",
+          "all attached devices share a single collision domain and must take turns to transmit. Because of this, hubs waste",
+          "bandwidth and are rarely used today.",
+          "switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the"
+        ],
+        "answer_index": 0,
+        "rationale": "The passage explicitly states that a hub is the simplest connecting device and that it repeats frames out of every other port, causing devices to share a single collision domain. The question asks specifically about the characteristics of a hub, making option A the correct answer. Options B, C, and ",
+        "evidence_quote": "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the port of the destination device, and every port forms its own collision domain."
+      }
+    },
+    {
+      "focus": "switch",
+      "wall_s": 25.2,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 229.2,
+      "gen_tokens": 297,
+      "gen_tps": 12.3,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port, so",
+          "switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the",
+          "router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.",
+          "local area network covers a small area such as a building, while a wide area network spans cities or countries"
+        ],
+        "answer_index": 1,
+        "rationale": "The passage explicitly states that a switch 'improves on the hub by learning which MAC address is reachable on which port' and that 'every port forms its own collision domain.' The other options are incorrect because a hub repeats frames to all ports (not just the destination), a router uses IP and ",
+        "evidence_quote": "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the port of the destination device, and every port forms its own collision domain. All ports of a switch still belong to the same broadcast domain."
+      }
+    },
+    {
+      "focus": "router",
+      "wall_s": 21.7,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 200.7,
+      "gen_tokens": 250,
+      "gen_tps": 12.3,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port, so",
+          "all attached devices share a single collision domain and must take turns to transmit. Because of this, hubs waste",
+          "bandwidth and are rarely used today.",
+          "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame"
+        ],
+        "answer_index": 2,
+        "rationale": "The passage states that a router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses. It also notes that each router interface is a separate broadcast domain. Option 2 correctly identifies the router's function of connecting different networks and,",
+        "evidence_quote": "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses."
+      }
+    },
+    {
+      "focus": "network interface card",
+      "wall_s": 17.0,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 278,
+      "prompt_tps": 200.3,
+      "gen_tokens": 195,
+      "gen_tps": 12.5,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub",
+          "switch",
+          "router",
+          "network interface card"
+        ],
+        "answer_index": 3,
+        "rationale": "The passage explicitly states that 'End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC address.' The question asks specifically about the network interface card, making it the only '",
+        "evidence_quote": "End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC address."
+      }
+    },
+    {
+      "focus": "collision domain",
+      "wall_s": 18.6,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": false,
+      "prompt_tokens": 277,
+      "prompt_tps": 202.2,
+      "gen_tokens": 206,
+      "gen_tps": 11.9,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub",
+          "switch",
+          "router",
+          "explanation_text"
+        ],
+        "answer_index": 0,
+        "rationale": "The passage states that a hub 'repeats it out of every other port, so all attached devices share a single collision domain'. It also notes that a switch 'every port forms its own collision domain', and a router 'Each router interface is a separate broadcast domain'. Since the question asks for the '",
+        "evidence_quote": "A hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain and must take turns to transmit.',"
+      }
+    }
+  ],
+  "peak_rss_gb": 2.04,
+  "min_system_available_gb": 3.07,
+  "summary": {
+    "schema_valid_rate": 1.0,
+    "evidence_verbatim_rate": 0.8,
+    "median_item_s": 21.7,
+    "mean_gen_tps": 12.2,
+    "mean_prompt_tps": 209.2
+  }
+}

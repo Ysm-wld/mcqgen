@@ -25,13 +25,23 @@ def table(headers: list[str], rows: list[list]) -> str:
 
 def main() -> None:
     llm = load("llm_*.json")
+
+    def variant(r: dict) -> str:
+        bounded = r.get("schema") == "MCQItemBounded"
+        sampled = r.get("sampling", {}).get("temperature", 0) > 0
+        return " + ".join(["length-limited" if bounded else "plain schema"] + (["sampled"] if sampled else []))
+
     print(table(
-        ["Model", "Backend", "Load s", "Prompt tok/s", "Gen tok/s", "Median s/item",
+        ["Model", "Backend", "Variant", "Load s", "Prompt tok/s", "Gen tok/s", "Median s/item",
          "Schema-valid", "Peak RSS GB", "Min free RAM GB", "Figure label recall"],
-        [[r["model"], r["backend"] + (f" t{r['threads']}" if r.get("threads") else ""), r["load_s"],
-          r["summary"]["mean_prompt_tps"], r["summary"]["mean_gen_tps"], r["summary"]["median_item_s"],
-          r["summary"]["schema_valid_rate"], r["peak_rss_gb"], r["min_system_available_gb"],
-          r.get("vision", {}).get("label_recall")] for r in llm]))
+        [[r["model"], r["backend"] + (f" t{r['threads']}" if r.get("threads") else ""), variant(r),
+          r["load_s"], r["summary"]["mean_prompt_tps"], r["summary"]["mean_gen_tps"],
+          r["summary"]["median_item_s"], r["summary"]["schema_valid_rate"], r["peak_rss_gb"],
+          r["min_system_available_gb"], r.get("vision", {}).get("label_recall")] for r in llm]))
+    print()
+    print(table(["Checker", "Items from", "Agreement with key", "Median s/item", "Peak RSS GB"],
+                [[r["checker"], r["generator_items"], r["agreement"], r["median_s"], r["peak_rss_gb"]]
+                 for r in load("checker_*.json")]))
     print()
     print(table(["ASR model", "Compute", "WER", "Utterance RTF", "Long-form RTF", "Peak RSS GB"],
                 [[r["model"], r["compute_type"], r["wer"], r["utterance_rtf"], r["longform_rtf"],

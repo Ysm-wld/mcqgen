@@ -1,0 +1,144 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:03:25",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 4.7,
+    "python": "3.11.1"
+  },
+  "model": "qwen3.5-4b",
+  "backend": "cpu",
+  "threads": null,
+  "gguf": "gguf/Qwen3.5-4B-Q4_K_M.gguf",
+  "load_s": 3.6,
+  "mcq": [
+    {
+      "focus": "hub",
+      "wall_s": 40.5,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 320,
+      "prompt_tps": 41.8,
+      "gen_tokens": 187,
+      "gen_tps": 5.7,
+      "item": {
+        "stem": "According to the passage, which characteristic best describes a hub?",
+        "options": [
+          "It forwards frames only to the specific port of the destination device.",
+          "It uses IP addresses to make forwarding decisions between different networks.",
+          "It repeats incoming frames out of every other port, creating a single collision domain.",
+          "It learns MAC addresses to ensure every port forms its own separate broadcast domain."
+        ],
+        "answer_index": 2,
+        "rationale": "The passage states that a hub repeats a frame out of every other port, causing all attached devices to share a single collision domain. Option A describes a switch, Option B describes a router, and Option C describes a switch.",
+        "evidence_quote": "When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain"
+      }
+    },
+    {
+      "focus": "switch",
+      "wall_s": 50.8,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 44.9,
+      "gen_tokens": 261,
+      "gen_tps": 5.8,
+      "item": {
+        "stem": "According to the passage, how does a switch differ from a hub in terms of data transmission?",
+        "options": [
+          "It learns which MAC address is reachable on which port and forwards frames only to the destination device.",
+          "It repeats incoming frames out of every other port so all devices share a single collision domain.",
+          "It uses IP addresses to make forwarding decisions between different networks.",
+          "It divides the network into separate broadcast domains to prevent data from being sent to all devices."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage states that a switch 'improves on the hub by learning which MAC address is reachable on which port' and 'forwards a frame only to the port of the destination device.' Option B describes a hub, Option C describes a router, and Option D is incorrect because the passage explicitly states that 'All ports of a switch still belong to the same broadcast domain.'",
+        "evidence_quote": "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the port of the destination device, and every port forms its own collision domain. All ports of a switch still belong to the same broadcast domain."
+      }
+    },
+    {
+      "focus": "router",
+      "wall_s": 46.5,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 35.8,
+      "gen_tokens": 220,
+      "gen_tps": 5.6,
+      "item": {
+        "stem": "According to the passage, what is the primary function of a router in relation to other network devices?",
+        "options": [
+          "It connects different networks and forwards data based on IP addresses.",
+          "It repeats incoming frames to all other ports to ensure every device receives the data.",
+          "It learns which MAC address is reachable on which port to optimize bandwidth.",
+          "It divides a single large network into smaller collision domains using broadcast addresses."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage explicitly states that 'A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.' Option A accurately reflects this definition. Option B describes the function of a hub, Option C describes the function of a switch, and Option D describes the effect of a router on broadcast domains but incorrectly attributes the division of collision domains (which is a function of switches) to the router.",
+        "evidence_quote": "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses."
+      }
+    },
+    {
+      "focus": "network interface card",
+      "wall_s": 45.8,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 278,
+      "prompt_tps": 33.6,
+      "gen_tokens": 207,
+      "gen_tps": 5.5,
+      "item": {
+        "stem": "According to the passage, what is the primary function of a network interface card?",
+        "options": [
+          "To assign a unique hardware address known as a MAC address to each device attached to the network.",
+          "To connect different networks together by making forwarding decisions based on IP addresses.",
+          "To learn which MAC address is reachable on which port and forward frames only to the destination.",
+          "To repeat incoming frames out of every other port so that all devices share a single collision domain."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage explicitly states that a network interface card 'gives each device a unique hardware address called a MAC address.' Option B describes a router, Option C describes a switch, and Option D describes a hub.",
+        "evidence_quote": "End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC address."
+      }
+    },
+    {
+      "focus": "collision domain",
+      "wall_s": 67.8,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": false,
+      "prompt_tokens": 277,
+      "prompt_tps": 28.4,
+      "gen_tokens": 321,
+      "gen_tps": 5.5,
+      "item": {
+        "stem": "According to the passage, how does a switch differ from a hub regarding collision domains?",
+        "options": [
+          "A switch creates a separate collision domain for each port, whereas a hub shares a single collision domain for all ports.",
+          "A switch eliminates all collision domains entirely, while a hub creates multiple collision domains based on the number of attached devices.",
+          "A switch uses MAC addresses to define collision domains, while a hub uses IP addresses to determine which ports share a collision domain.",
+          "A switch allows simultaneous transmission across all ports within one collision domain, while a hub restricts transmission to one port at a time."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage states that a hub causes all attached devices to share a single collision domain, whereas a switch 'forwards a frame only to the port of the destination device, and every port forms its own collision domain.' Option A accurately reflects this distinction. Option B is incorrect because switches do not eliminate collision domains. Option C is incorrect because the passage associates collision domains with hubs and switches (MAC-based forwarding), while routers use IP addresses. Option D is incorrect because the passage implies switches allow more efficient transmission by isolating collisions per port, not by restricting transmission to a single port.",
+        "evidence_quote": "When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain... A switch improves on the hub... and every port forms its own collision domain."
+      }
+    }
+  ],
+  "peak_rss_gb": 4.35,
+  "min_system_available_gb": 0.07,
+  "summary": {
+    "schema_valid_rate": 1.0,
+    "evidence_verbatim_rate": 0.8,
+    "median_item_s": 46.5,
+    "mean_gen_tps": 5.6,
+    "mean_prompt_tps": 36.9,
+    "note": "evidence_verbatim recomputed with whitespace normalisation (bug fix)"
+  }
+}

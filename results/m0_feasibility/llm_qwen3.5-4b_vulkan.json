@@ -1,0 +1,168 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:09:28",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.3,
+    "python": "3.11.1"
+  },
+  "model": "qwen3.5-4b",
+  "backend": "vulkan",
+  "threads": null,
+  "gguf": "gguf/Qwen3.5-4B-Q4_K_M.gguf",
+  "load_s": 9.3,
+  "mcq": [
+    {
+      "focus": "hub",
+      "wall_s": 37.6,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 320,
+      "prompt_tps": 86.9,
+      "gen_tokens": 189,
+      "gen_tps": 5.6,
+      "item": {
+        "stem": "According to the passage, which characteristic best describes a hub?",
+        "options": [
+          "It forwards frames only to the specific port of the destination device.",
+          "It uses IP addresses to make forwarding decisions between different networks.",
+          "It repeats incoming frames out of every other port, creating a single collision domain.",
+          "It divides a large network into multiple separate broadcast domains."
+        ],
+        "answer_index": 2,
+        "rationale": "The passage states that a hub repeats a frame out of every other port, causing all attached devices to share a single collision domain. Option A describes a switch, Option B describes a router, and Option D describes the function of a router in dividing networks.",
+        "evidence_quote": "When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain"
+      }
+    },
+    {
+      "focus": "switch",
+      "wall_s": 57.0,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 75.8,
+      "gen_tokens": 303,
+      "gen_tps": 5.7,
+      "item": {
+        "stem": "According to the passage, how does a switch differ from a hub in terms of data transmission?",
+        "options": [
+          "A switch forwards frames only to the specific port of the destination device, whereas a hub repeats frames to all other ports.",
+          "A switch uses MAC addresses to forward data, while a hub uses IP addresses to determine the destination.",
+          "A switch creates separate collision domains for each port, but a hub creates a single collision domain for all devices.",
+          "A switch connects different networks together, while a hub is used to connect devices within a single local area network."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage explicitly states that a switch 'forwards a frame only to the port of the destination device,' contrasting this with the hub, which 'repeats it out of every other port.' Option A accurately reflects this distinction. Option B is incorrect because the passage states hubs use MAC addresses and routers use IP addresses. Option C is partially true regarding collision domains but does not describe the fundamental difference in how frames are transmitted (broadcast vs. unicast). Option D describes the function of a router, not a switch.",
+        "evidence_quote": "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the port of the destination device, and every port forms its own collision domain."
+      }
+    },
+    {
+      "focus": "router",
+      "wall_s": 41.4,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 78.2,
+      "gen_tokens": 216,
+      "gen_tps": 5.7,
+      "item": {
+        "stem": "According to the passage, what is the primary function of a router in relation to other network devices?",
+        "options": [
+          "It learns MAC addresses to forward frames only to the destination port.",
+          "It connects different networks and uses IP addresses to make forwarding decisions.",
+          "It repeats incoming frames out of every other port to share a single collision domain.",
+          "It divides a large network into smaller segments by creating separate broadcast domains for each port."
+        ],
+        "answer_index": 1,
+        "rationale": "The passage explicitly states that a router 'connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.' Option A describes a switch, Option B describes a hub, and Option D describes the general effect of a router on broadcast domains but does not capture its primary function of connecting different networks and using IP addresses as the core definition provided in the text.",
+        "evidence_quote": "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses."
+      }
+    },
+    {
+      "focus": "network interface card",
+      "wall_s": 42.7,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 278,
+      "prompt_tps": 69.3,
+      "gen_tokens": 219,
+      "gen_tps": 5.6,
+      "item": {
+        "stem": "According to the passage, what is the primary function of a network interface card?",
+        "options": [
+          "To connect devices to the network and assign them a unique hardware address.",
+          "To learn which MAC address is reachable on which port to improve bandwidth efficiency.",
+          "To connect different networks together by making forwarding decisions based on IP addresses.",
+          "To span cities or countries by connecting many local networks with routers."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage states that end devices attach to the network through a network interface card, which 'gives each device a unique hardware address called a MAC address.' Option A correctly summarizes this function. Option B describes the function of a switch, Option C describes the function of a router, and Option D describes the scope of a wide area network.",
+        "evidence_quote": "End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC address."
+      }
+    },
+    {
+      "focus": "collision domain",
+      "wall_s": 62.4,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": false,
+      "prompt_tokens": 277,
+      "prompt_tps": 79.2,
+      "gen_tokens": 334,
+      "gen_tps": 5.7,
+      "item": {
+        "stem": "According to the passage, how does a switch differ from a hub regarding collision domains?",
+        "options": [
+          "A switch creates a separate collision domain for each port, whereas a hub shares a single collision domain for all ports.",
+          "A switch eliminates all collision domains entirely, while a hub creates multiple collision domains based on the number of attached devices.",
+          "A switch uses MAC addresses to define collision domains, while a hub uses IP addresses to determine which ports share a collision domain.",
+          "A switch allows simultaneous transmission across all ports within one collision domain, while a hub restricts transmission to one port at a time."
+        ],
+        "answer_index": 0,
+        "rationale": "The passage states that a hub causes all attached devices to share a single collision domain, whereas a switch 'forwards a frame only to the port of the destination device, and every port forms its own collision domain.' Option A accurately reflects this distinction. Option B is incorrect because switches do not eliminate collision domains. Option C is incorrect because the passage associates collision domains with hubs and switches (MAC-based forwarding), while IP addresses are associated with routers and broadcast domains. Option D is incorrect because the passage implies switches allow more efficient transmission by isolating collisions per port, not by restricting transmission to a single port.",
+        "evidence_quote": "When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain... A switch... forwards a frame only to the port of the destination device, and every port forms its own collision domain."
+      }
+    }
+  ],
+  "vision": {
+    "wall_s": 34.0,
+    "label_recall": 1.0,
+    "description": {
+      "labels": [
+        "Internet",
+        "Router R1",
+        "Switch S1",
+        "Hub H1",
+        "PC-A",
+        "PC-B",
+        "PC-C"
+      ],
+      "connections": [
+        "Internet - Router R1",
+        "Router R1 - Switch S1",
+        "Router R1 - Hub H1",
+        "Switch S1 - PC-A",
+        "Switch S1 - PC-B",
+        "Hub H1 - PC-C"
+      ],
+      "summary": "The diagram illustrates a network topology where the Internet connects to Router R1, which then branches to Switch S1 and Hub H1, with PC-A and PC-B connected to Switch S1, and PC-C connected to Hub H1."
+    }
+  },
+  "peak_rss_gb": 4.84,
+  "min_system_available_gb": 0.22,
+  "summary": {
+    "schema_valid_rate": 1.0,
+    "evidence_verbatim_rate": 0.8,
+    "median_item_s": 42.7,
+    "mean_gen_tps": 5.7,
+    "mean_prompt_tps": 77.9,
+    "note": "evidence_verbatim recomputed with whitespace normalisation (bug fix)"
+  }
+}

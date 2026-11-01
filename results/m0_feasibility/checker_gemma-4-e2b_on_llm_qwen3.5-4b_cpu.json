@@ -1,0 +1,61 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:51:41",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.1,
+    "python": "3.11.1"
+  },
+  "generator_items": "llm_qwen3.5-4b_cpu",
+  "checker": "gemma-4-e2b",
+  "backend": "vulkan",
+  "load_s": 7.2,
+  "rows": [
+    {
+      "stem": "According to the passage, which characteristic best describes a hub?",
+      "key": "C",
+      "checker": "C",
+      "agree": true,
+      "wall_s": 2.8,
+      "tokens": 2
+    },
+    {
+      "stem": "According to the passage, how does a switch differ from a hub in terms of data transmission?",
+      "key": "A",
+      "checker": "A",
+      "agree": true,
+      "wall_s": 2.6,
+      "tokens": 2
+    },
+    {
+      "stem": "According to the passage, what is the primary function of a router in relation to other network devices?",
+      "key": "A",
+      "checker": "A",
+      "agree": true,
+      "wall_s": 2.6,
+      "tokens": 2
+    },
+    {
+      "stem": "According to the passage, what is the primary function of a network interface card?",
+      "key": "A",
+      "checker": "A",
+      "agree": true,
+      "wall_s": 2.6,
+      "tokens": 2
+    },
+    {
+      "stem": "According to the passage, how does a switch differ from a hub regarding collision domains?",
+      "key": "A",
+      "checker": "A",
+      "agree": true,
+      "wall_s": 3.0,
+      "tokens": 2
+    }
+  ],
+  "agreement": 1.0,
+  "median_s": 2.6,
+  "peak_rss_gb": 3.53
+}

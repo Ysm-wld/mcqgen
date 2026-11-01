@@ -1,0 +1,19 @@
+{
+  "system": {
+    "timestamp": "2026-11-01T23:46:11",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 3.5,
+    "python": "3.11.1"
+  },
+  "n_sentences": 200,
+  "minilm_per_call_sent_per_s": 73.8,
+  "minilm_batched_sent_per_s": 319.7,
+  "batching_speedup": 4.3,
+  "keybert_ms_per_sentence": 51.9,
+  "ner_ms_per_sentence": 45.7,
+  "peak_rss_gb": 0.86
+}

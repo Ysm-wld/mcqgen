@@ -1,0 +1,53 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:52:02",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.1,
+    "python": "3.11.1"
+  },
+  "generator_items": "llm_qwen3.5-0.8b_cpu",
+  "checker": "gemma-4-e2b",
+  "backend": "vulkan",
+  "load_s": 7.1,
+  "rows": [
+    {
+      "stem": "Which device is described as the simplest connecting device that wastes bandwidth and is rarely used today?",
+      "key": "A",
+      "checker": "C",
+      "agree": false,
+      "wall_s": 2.6,
+      "tokens": 2
+    },
+    {
+      "stem": "Which of the following best describes the function of a switch compared to a hub?",
+      "key": "B",
+      "checker": "B",
+      "agree": true,
+      "wall_s": 2.9,
+      "tokens": 2
+    },
+    {
+      "stem": "router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses. Each router interface is a separate broadcast domain, which is why routers are used to divide large networks and to connect a local area network to the internet.",
+      "key": "B",
+      "checker": "D",
+      "agree": false,
+      "wall_s": 3.3,
+      "tokens": 2
+    },
+    {
+      "stem": "Which device is responsible for dividing large networks into smaller collision domains?",
+      "key": "A",
+      "checker": "C",
+      "agree": false,
+      "wall_s": 2.6,
+      "tokens": 2
+    }
+  ],
+  "agreement": 0.25,
+  "median_s": 2.9,
+  "peak_rss_gb": 3.53
+}

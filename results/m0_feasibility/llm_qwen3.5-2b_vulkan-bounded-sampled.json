@@ -1,0 +1,138 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T00:28:09",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.2,
+    "python": "3.11.1"
+  },
+  "model": "qwen3.5-2b",
+  "backend": "vulkan",
+  "threads": null,
+  "gguf": "gguf/Qwen3.5-2B-Q4_K_M.gguf",
+  "schema": "MCQItemBounded",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "load_s": 2.1,
+  "mcq": [
+    {
+      "focus": "hub",
+      "wall_s": 26.1,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 320,
+      "prompt_tps": 204.5,
+      "gen_tokens": 293,
+      "gen_tps": 11.9,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "switch",
+          "hub",
+          "router",
+          "explanation_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_1_"
+        ],
+        "answer_index": 1,
+        "rationale": "The passage explicitly defines a hub as the simplest connecting device that repeats frames out of every other port, whereas a switch forwards frames only to the destination port and a router connects different networks using IP addresses.",
+        "evidence_quote": "A hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port, so all attached devices share a single collision domain and must take turns to transmit."
+      }
+    },
+    {
+      "focus": "switch",
+      "wall_s": 33.6,
+      "valid": false,
+      "error": "1 validation error for MCQItemBounded",
+      "evidence_verbatim": false,
+      "prompt_tokens": 276,
+      "prompt_tps": 184.6,
+      "gen_tokens": 400,
+      "gen_tps": 12.4,
+      "item": "{\n  \"stem\": \"A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A\",\"options\": [\n    \"A switch improves on the hub by learning which MAC address is reachable on which port, and it forwards a frame only to a\",\"answer_id_1_111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\",\n    \"A hub is the simplest connecting device that repeats frames out of every other port so all attached devices share a\",\"answer_id_1_111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\"\n  ],\n  \"answer_index\": 0,\n  \"rationale\": \"The passage explicitly states that 'A switch improves on the hub by learning which MAC address is reachable on which port.' The first option accurately reflects this definition, while the second option describes"
+    },
+    {
+      "focus": "router",
+      "wall_s": 26.2,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 276,
+      "prompt_tps": 203.1,
+      "gen_tokens": 296,
+      "gen_tps": 12.0,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.",
+          "A hub is the simplest connecting device.",
+          "A switch forwards a frame only to the port of the destination device.",
+          "correct_answer_index_numbering_12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+        ],
+        "answer_index": 0,
+        "rationale": "The passage explicitly states that a router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses. The distractor 'A hub is the simplest connecting device' corresponds to the second sentence of the passage, which describes a hub. The distractor 'A',",
+        "evidence_quote": "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses."
+      }
+    },
+    {
+      "focus": "network interface card",
+      "wall_s": 22.7,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 278,
+      "prompt_tps": 204.0,
+      "gen_tokens": 271,
+      "gen_tps": 12.7,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "hub is the simplest connecting device.",
+          "switch improves on the hub by learning which MAC address is reachable on which port.",
+          "router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.",
+          "a local area network covers a small area such as a building, while a wide area network spans cities or countries and is"
+        ],
+        "answer_index": 0,
+        "rationale": "The stem explicitly mentions the 'network interface card' and asks about it. The correct answer in the options is the first one, which describes the hub as the simplest connecting device. The distractors describe the switch (second option), the router (third option), and the definition of a LAN vs.广",
+        "evidence_quote": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC address."
+      }
+    },
+    {
+      "focus": "collision domain",
+      "wall_s": 22.8,
+      "valid": true,
+      "error": null,
+      "evidence_verbatim": true,
+      "prompt_tokens": 277,
+      "prompt_tps": 198.6,
+      "gen_tokens": 264,
+      "gen_tps": 12.3,
+      "item": {
+        "stem": "A computer network connects devices so that they can share data and resources. End devices such as laptops, printers and servers attach to the network through a network interface card, which gives each device a unique hardware address called a MAC. A",
+        "options": [
+          "A switch improves on the hub by learning which MAC address is reachable on which port and ensures that each port forms a",
+          "option_text11",
+          "A router connects different networks and makes forwarding decisions using IP addresses rather than MAC addresses.",
+          "A hub is the simplest connecting device. When a frame arrives on one port, the hub repeats it out of every other port,so"
+        ],
+        "answer_index": 1,
+        "rationale": "The question asks about the definition of a collision domain based on the passage. The text states that 'A hub... all attached devices share a single collision domain,' 'a switch improves on the hub by... every port forms its own collision domain,' and 'Each router interface is a separate broadcast'",
+        "evidence_quote": "A switch improves on the hub by learning which MAC address is reachable on which port. It forwards a frame only to the port of the destination device, and every port forms its own collision domain."
+      }
+    }
+  ],
+  "peak_rss_gb": 2.11,
+  "min_system_available_gb": 2.99,
+  "summary": {
+    "schema_valid_rate": 0.8,
+    "evidence_verbatim_rate": 0.8,
+    "median_item_s": 26.1,
+    "mean_gen_tps": 12.3,
+    "mean_prompt_tps": 199.0
+  }
+}

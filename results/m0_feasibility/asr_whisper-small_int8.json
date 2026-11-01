@@ -1,0 +1,23 @@
+{
+  "system": {
+    "timestamp": "2026-11-02T01:03:26",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "physical_cores": 10,
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "ram_available_gb": 5.1,
+    "python": "3.11.1"
+  },
+  "model": "small",
+  "compute_type": "int8",
+  "load_s": 2.0,
+  "n_utterances": 73,
+  "audio_s": 481.0,
+  "wer": 0.0722,
+  "utterance_rtf": 0.545,
+  "longform_audio_s": 517.5,
+  "longform_rtf": 0.337,
+  "longform_words_with_timestamps": 1148,
+  "peak_rss_gb": 0.8
+}

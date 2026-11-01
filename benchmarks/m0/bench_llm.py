@@ -45,10 +45,26 @@ class MCQItem(BaseModel):
         return v
 
 
+class MCQItemBounded(MCQItem):
+    """Same item with length limits in the schema: the grammar then cannot copy the passage."""
+
+    stem: str = Field(min_length=10, max_length=250)
+    options: list[str] = Field(min_length=4, max_length=4,
+                               json_schema_extra={"items": {"type": "string", "maxLength": 120}})
+    rationale: str = Field(min_length=10, max_length=300)
+    evidence_quote: str = Field(max_length=300)
+
+
 class FigureDescription(BaseModel):
     labels: list[str]
     connections: list[str]
     summary: str
+
+
+def quote_in_passage(quote: str) -> bool:
+    """Whitespace-insensitive: PASSAGE has hard line breaks inside sentences."""
+    norm = " ".join
+    return norm(quote.lower().split()).strip(" .\"'") in norm(PASSAGE.lower().split())
 
 
 def post(path: str, body: dict, timeout: float = 900) -> dict:
@@ -73,10 +89,16 @@ def wait_ready(proc: subprocess.Popen, timeout: float = 300) -> float:
     raise TimeoutError("llama-server did not become ready")
 
 
+GREEDY = {"temperature": 0}
+# Qwen's suggested non-thinking settings; small models can loop under greedy decoding.
+SAMPLED = {"temperature": 0.7, "top_p": 0.8, "top_k": 20}
+SAMPLING = GREEDY
+
+
 def chat(messages: list, schema: dict, max_tokens: int) -> tuple[dict, float]:
     body = {
         "messages": messages,
-        "temperature": 0,
+        **SAMPLING,
         "seed": 13,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_schema", "json_schema": {"name": "out", "schema": schema}},
@@ -125,11 +147,15 @@ def figure_png() -> tuple[str, list[str]]:
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), labels
 
 
-def run(model: str, backend: str, vision: bool, threads: int | None) -> dict:
+def run(model: str, backend: str, vision: bool, threads: int | None, bounded: bool = False) -> dict:
     gguf, mmproj = MODELS_GGUF[model]
     exe = MODELS / BACKENDS[backend] / "llama-server.exe"
     cmd = [str(exe), "-m", str(MODELS / gguf), "-c", "4096", "--host", "127.0.0.1",
-           "--port", str(PORT), "-ngl", "99" if backend == "vulkan" else "0"]
+           "--port", str(PORT), "-ngl", "99" if backend == "vulkan" else "0",
+           # Thinking off for every model (Gemma 4 ignores Qwen's enable_thinking kwarg and
+           # otherwise spends the token budget on hidden reasoning). Added after the first
+           # Qwen runs, which disabled thinking through the chat template instead.
+           "--reasoning", "off"]
     if threads:
         cmd += ["-t", str(threads)]
     if vision:
@@ -138,19 +164,21 @@ def run(model: str, backend: str, vision: bool, threads: int | None) -> dict:
         cmd += ["--mmproj", str(MODELS / mmproj)]
     log = (MODELS / f"llama-server-{model}-{backend}.log").open("w")
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    result: dict = {"model": model, "backend": backend, "threads": threads, "gguf": gguf}
+    item_cls = MCQItemBounded if bounded else MCQItem
+    result: dict = {"model": model, "backend": backend, "threads": threads, "gguf": gguf,
+                    "schema": item_cls.__name__, "sampling": SAMPLING}
     try:
         with PeakMemory(proc.pid) as mem:
             result["load_s"] = round(wait_ready(proc), 1)
             items = []
             for focus in FOCUS:
-                resp, wall = chat(mcq_messages(focus), MCQItem.model_json_schema(), 400)
+                resp, wall = chat(mcq_messages(focus), item_cls.model_json_schema(), 400)
                 content = resp["choices"][0]["message"]["content"]
                 t = resp.get("timings", {})
                 try:
-                    item = MCQItem.model_validate_json(content)
+                    item = item_cls.model_validate_json(content)
                     valid, error = True, None
-                    in_passage = item.evidence_quote.strip().lower() in PASSAGE.lower()
+                    in_passage = quote_in_passage(item.evidence_quote)
                 except ValidationError as e:
                     item, valid, error, in_passage = None, False, str(e).splitlines()[0], False
                 items.append({
@@ -203,10 +231,14 @@ def main() -> None:
     ap.add_argument("--backend", default="cpu", choices=BACKENDS)
     ap.add_argument("--vision", action="store_true")
     ap.add_argument("--threads", type=int)
+    ap.add_argument("--bounded", action="store_true", help="length limits in the item schema")
+    ap.add_argument("--sampled", action="store_true", help="Qwen-recommended sampling, not greedy")
     args = ap.parse_args()
-    res = run(args.model, args.backend, args.vision, args.threads)
+    global SAMPLING
+    SAMPLING = SAMPLED if args.sampled else GREEDY
+    res = run(args.model, args.backend, args.vision, args.threads, args.bounded)
     print(json.dumps(res["summary"], indent=2))
-    suffix = f"-t{args.threads}" if args.threads else ""
+    suffix = (f"-t{args.threads}" if args.threads else "") + ("-bounded" if args.bounded else "") + ("-sampled" if args.sampled else "")
     save(f"llm_{args.model}_{args.backend}{suffix}", res)
 
 
