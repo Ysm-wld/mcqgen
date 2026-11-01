@@ -1,0 +1,56 @@
+[project]
+name = "mcqgen"
+version = "0.2.0"
+description = "Generate multiple-choice questions from lecture documents (PDF/DOCX/TXT)."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pymupdf>=1.24",
+    "python-docx>=1.1",
+    "spacy>=3.7,<3.9",
+    "en-core-web-sm",
+    "keybert>=0.8",
+    "sentence-transformers>=3.0,<4",
+    # 4.x keeps the pipeline API the original notebook used.
+    "transformers>=4.44,<5",
+    "sentencepiece>=0.2",
+    "torch>=2.3",
+    "nltk>=3.8",
+    "pydantic>=2.6",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+# Only the legacy Tkinter app needs this.
+app = ["pydub>=0.25"]
+
+[project.scripts]
+mcqgen = "mcqgen.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcqgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: loads pretrained models (run with -m slow)"]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 100
+src = ["src"]

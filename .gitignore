@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Runtime temp file written by app.py on every wrong answer
+temp_wrong.wav
+
+# OS / IDE
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+.vscode/
+.idea/
+
+# Local tool state
+.anchor/
+
+# Run outputs (baselines worth keeping are copied to results/)
+runs/
+outputs/
+
+# Course material and text derived from it: redistribution rights unconfirmed
+# (data/README.md). Kept on disk for local tests, never committed.
+data/lectures/*.pdf
+legacy/*.json
+results/baseline/
+experiments/cleaned_output.txt
+experiments/context_summary.txt
+
+# Downloaded model weights and benchmark assets
+models/

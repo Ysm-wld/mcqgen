@@ -1,0 +1,87 @@
+"""Command-line interface: `mcqgen run | eval | score`."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from .config import PipelineConfig
+
+app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
+
+ConfigOpt = Annotated[Path | None, typer.Option("--config", "-c", help="PipelineConfig JSON")]
+NOpt = Annotated[int | None, typer.Option("--n", "-n", help="Max MCQs per document")]
+SeedOpt = Annotated[int | None, typer.Option(help="Random seed for option shuffling")]
+
+
+def _setup(verbose: bool) -> None:
+    os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    logging.basicConfig(level=logging.INFO if verbose else logging.WARNING,
+                        format="%(levelname)s %(name)s: %(message)s")
+    if not verbose:
+        from transformers.utils import logging as hf_logging
+
+        hf_logging.set_verbosity_error()
+
+
+@app.command()
+def run(
+    document: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    out: Annotated[Path | None, typer.Option(help="Output folder [outputs/<stem>]")] = None,
+    config: ConfigOpt = None,
+    n: NOpt = None,
+    seed: SeedOpt = None,
+    verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
+) -> None:
+    """Generate MCQs for one document and write the stage artifacts."""
+    _setup(verbose)
+    from .pipeline import run as run_pipeline
+    from .pipeline import write_artifacts
+
+    cfg = PipelineConfig.load(config).overrides(mcq_target=n, seed=seed)
+    result = run_pipeline(document, cfg)
+    out_dir = write_artifacts(result, out or Path("outputs") / document.stem)
+    for i, q in enumerate(result.generation.mcqs, 1):
+        typer.echo(f"\nQ{i} [{q.header}] {q.question}")
+        for letter, opt in zip("ABCD", q.options):
+            typer.echo(f"   {'*' if opt == q.answer else ' '}{letter}. {opt}")
+    typer.echo(f"\n{len(result.generation.mcqs)} MCQs, {len(result.generation.rejections)} rejected -> {out_dir}")
+
+
+@app.command("eval")
+def eval_(
+    documents: Annotated[list[Path], typer.Argument(exists=True, dir_okay=False)],
+    label: Annotated[str, typer.Option(help="Run name suffix")] = "run",
+    config: ConfigOpt = None,
+    n: NOpt = None,
+    seed: SeedOpt = None,
+    runs_dir: Annotated[Path, typer.Option()] = Path("runs"),
+    verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
+) -> None:
+    """Run the pipeline on documents and record metrics in a tracked run folder."""
+    _setup(verbose)
+    from .evaluate import evaluate
+
+    cfg = PipelineConfig.load(config).overrides(mcq_target=n, seed=seed)
+    run_dir = evaluate(list(documents), cfg, label, runs_dir)
+    metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
+    typer.echo(json.dumps(metrics["aggregate"], indent=2))
+    typer.echo(f"\nrun saved to {run_dir}")
+
+
+@app.command()
+def score(directory: Annotated[Path, typer.Argument(exists=True, file_okay=False)]) -> None:
+    """Compute metrics for an existing artifact folder (e.g. legacy/)."""
+    from .evaluate import score_artifacts
+
+    typer.echo(json.dumps(score_artifacts(directory), indent=2))
+
+
+if __name__ == "__main__":
+    app()

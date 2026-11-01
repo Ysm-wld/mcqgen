@@ -1,0 +1,74 @@
+"""End-to-end pipeline: document -> sections -> enriched sentences -> MCQs."""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from .config import PipelineConfig
+from .enrich import enrich
+from .extract import extract_sections
+from .generate import generate_mcqs
+from .schemas import EnrichedSentence, GenerationResult, Section
+
+log = logging.getLogger(__name__)
+
+# File names match the legacy notebook so legacy/app.py can read the output.
+SECTIONS_FILE = "structured_output.json"
+ENRICHED_FILE = "processed_stage2.json"
+MCQS_FILE = "final_mcqs.json"
+REJECTIONS_FILE = "rejections.json"
+
+
+@dataclass
+class PipelineResult:
+    source: Path
+    sections: list[Section]
+    enriched: list[EnrichedSentence]
+    n_sentences_total: int
+    generation: GenerationResult
+    timings_s: dict[str, float] = field(default_factory=dict)
+
+
+def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
+    path = Path(path)
+    timings: dict[str, float] = {}
+
+    t = time.perf_counter()
+    sections = extract_sections(path)
+    timings["extract"] = time.perf_counter() - t
+    log.info("%s: %d sections", path.name, len(sections))
+
+    t = time.perf_counter()
+    enriched, n_total = enrich(sections, cfg)
+    timings["enrich"] = time.perf_counter() - t
+    log.info("%s: %d sentences, %d pass relevance >= %.2f",
+             path.name, n_total, len(enriched), cfg.relevance_threshold)
+
+    t = time.perf_counter()
+    generation = generate_mcqs(enriched, cfg)
+    timings["generate"] = time.perf_counter() - t
+    log.info("%s: %d MCQs, %d rejected", path.name, len(generation.mcqs), len(generation.rejections))
+
+    return PipelineResult(path, sections, enriched, n_total, generation, timings)
+
+
+def _dump(items: list[BaseModel], path: Path) -> None:
+    path.write_text(
+        json.dumps([i.model_dump() for i in items], indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def write_artifacts(result: PipelineResult, out_dir: str | Path) -> Path:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    _dump(result.sections, out / SECTIONS_FILE)
+    _dump(result.enriched, out / ENRICHED_FILE)
+    _dump(result.generation.mcqs, out / MCQS_FILE)
+    _dump(result.generation.rejections, out / REJECTIONS_FILE)
+    return out
