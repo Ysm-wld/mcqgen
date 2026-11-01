@@ -100,6 +100,8 @@ def generate_mcqs(sentences: list[EnrichedSentence], cfg: PipelineConfig) -> Gen
     rejections: list[Rejection] = []
 
     def reject(entry: EnrichedSentence, answer: str, reason: str, question: str = "") -> None:
+        log.debug("rejected: %s", reason,
+                  extra={"stage": "generate", "reason": reason, "answer": answer, "header": entry.header})
         rejections.append(
             Rejection(header=entry.header, sentence=entry.clean_sentence, answer=answer,
                       reason=reason, question=question)

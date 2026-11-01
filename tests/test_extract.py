@@ -8,11 +8,9 @@ from mcqgen.extract import (
     structure_text_to_sections,
 )
 
-from .conftest import LECTURES
 
-
-def test_stage1_reproduces_legacy_output(legacy_sections):
-    assert extract_sections(LECTURES / "ex1.pdf") == legacy_sections
+def test_stage1_reproduces_legacy_output(ex1_pdf, legacy_sections):
+    assert extract_sections(ex1_pdf) == legacy_sections
 
 
 @pytest.mark.parametrize(

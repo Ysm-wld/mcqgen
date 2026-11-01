@@ -17,13 +17,35 @@ app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
 ConfigOpt = Annotated[Path | None, typer.Option("--config", "-c", help="PipelineConfig JSON")]
 NOpt = Annotated[int | None, typer.Option("--n", "-n", help="Max MCQs per document")]
 SeedOpt = Annotated[int | None, typer.Option(help="Random seed for option shuffling")]
+VerboseOpt = Annotated[bool, typer.Option("--verbose", "-v")]
+LogJsonOpt = Annotated[bool, typer.Option("--log-json", help="Log one JSON object per line")]
 
 
-def _setup(verbose: bool) -> None:
+class JsonFormatter(logging.Formatter):
+    """One JSON object per record; `extra={...}` fields (doc, stage, reason...) become keys."""
+
+    _STANDARD = set(vars(logging.makeLogRecord({}))) | {"message", "asctime"}
+
+    def format(self, record: logging.LogRecord) -> str:
+        out = {
+            "ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S"),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        out.update({k: v for k, v in vars(record).items() if k not in self._STANDARD})
+        if record.exc_info:
+            out["exc"] = self.formatException(record.exc_info)
+        return json.dumps(out, ensure_ascii=False, default=str)
+
+
+def _setup(verbose: bool, log_json: bool = False) -> None:
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-    logging.basicConfig(level=logging.INFO if verbose else logging.WARNING,
-                        format="%(levelname)s %(name)s: %(message)s")
+    handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter() if log_json
+                         else logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    logging.basicConfig(level=logging.INFO if verbose else logging.WARNING, handlers=[handler])
     if not verbose:
         from transformers.utils import logging as hf_logging
 
@@ -37,10 +59,11 @@ def run(
     config: ConfigOpt = None,
     n: NOpt = None,
     seed: SeedOpt = None,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
+    verbose: VerboseOpt = False,
+    log_json: LogJsonOpt = False,
 ) -> None:
     """Generate MCQs for one document and write the stage artifacts."""
-    _setup(verbose)
+    _setup(verbose, log_json)
     from .pipeline import run as run_pipeline
     from .pipeline import write_artifacts
 
@@ -62,10 +85,11 @@ def eval_(
     n: NOpt = None,
     seed: SeedOpt = None,
     runs_dir: Annotated[Path, typer.Option()] = Path("runs"),
-    verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
+    verbose: VerboseOpt = False,
+    log_json: LogJsonOpt = False,
 ) -> None:
     """Run the pipeline on documents and record metrics in a tracked run folder."""
-    _setup(verbose)
+    _setup(verbose, log_json)
     from .evaluate import evaluate
 
     cfg = PipelineConfig.load(config).overrides(mcq_target=n, seed=seed)

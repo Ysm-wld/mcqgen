@@ -3,7 +3,7 @@
 Turns lecture material (`.pdf`, `.docx`, `.txt`) into multiple-choice questions with a three-stage NLP pipeline, and measures the result with a reproducible evaluation harness.
 
 > **Status:** Phase 2 of a planned upgrade of a 2025 team course project.
-> The original notebook has been ported into a tested package that **reproduces the 2025 run exactly**, and a baseline has been recorded.
+> The original notebook has been ported into a tested package that reproduces the 2025 run's sentence selection and all of its questions and answers (distractor choice was non-deterministic in 2025 and is now seeded), and a baseline has been recorded.
 > Next: Phase 3 quality fixes, each one measured against this baseline.
 > Background: [`docs/PROJECT_AUDIT_AND_TECHNICAL_REPORT.md`](docs/PROJECT_AUDIT_AND_TECHNICAL_REPORT.md) · roadmap: [`docs/PROJECT_ENHANCEMENT_OPPORTUNITIES.md`](docs/PROJECT_ENHANCEMENT_OPPORTUNITIES.md) · baseline: [`results/baseline/`](results/baseline/)
 

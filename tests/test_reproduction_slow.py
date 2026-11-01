@@ -8,14 +8,12 @@ import pytest
 from mcqgen.config import PipelineConfig
 from mcqgen.pipeline import run
 
-from .conftest import LECTURES
-
 pytestmark = pytest.mark.slow
 
 
 @pytest.fixture(scope="module")
-def result():
-    return run(LECTURES / "ex1.pdf", PipelineConfig())
+def result(ex1_pdf):
+    return run(ex1_pdf, PipelineConfig())
 
 
 def test_stage2_matches_legacy(result, legacy_enriched):

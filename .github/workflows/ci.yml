@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No course material in git
+        run: python3 tools/check_no_course_data.py
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install (locked)
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check src tests tools
+
+      # Fast suite only: no model downloads. Golden-file tests skip because the
+      # course PDFs and 2025 artifacts are not in the repository.
+      - name: Tests
+        run: uv run pytest

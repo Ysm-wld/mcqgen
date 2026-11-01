@@ -42,18 +42,25 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
     t = time.perf_counter()
     sections = extract_sections(path)
     timings["extract"] = time.perf_counter() - t
-    log.info("%s: %d sections", path.name, len(sections))
+    log.info("%s: %d sections", path.name, len(sections),
+             extra={"doc": path.name, "stage": "extract", "n_sections": len(sections),
+                    "seconds": round(timings["extract"], 3)})
 
     t = time.perf_counter()
     enriched, n_total = enrich(sections, cfg)
     timings["enrich"] = time.perf_counter() - t
     log.info("%s: %d sentences, %d pass relevance >= %.2f",
-             path.name, n_total, len(enriched), cfg.relevance_threshold)
+             path.name, n_total, len(enriched), cfg.relevance_threshold,
+             extra={"doc": path.name, "stage": "enrich", "n_sentences": n_total,
+                    "n_kept": len(enriched), "seconds": round(timings["enrich"], 3)})
 
     t = time.perf_counter()
     generation = generate_mcqs(enriched, cfg)
     timings["generate"] = time.perf_counter() - t
-    log.info("%s: %d MCQs, %d rejected", path.name, len(generation.mcqs), len(generation.rejections))
+    log.info("%s: %d MCQs, %d rejected", path.name, len(generation.mcqs), len(generation.rejections),
+             extra={"doc": path.name, "stage": "generate", "n_mcqs": len(generation.mcqs),
+                    "n_rejected": len(generation.rejections),
+                    "seconds": round(timings["generate"], 3)})
 
     return PipelineResult(path, sections, enriched, n_total, generation, timings)
 
