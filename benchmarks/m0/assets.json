@@ -1,0 +1,17 @@
+{
+  "_comment": "M0 feasibility-spike downloads. Paths are relative to mcqgen.settings.models_dir(). sha256 null = publisher gives none; download.py records the observed hash (trust on first use).",
+  "files": [
+    {"id": "llama-cpu", "kind": "zip", "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12032/llama-b12032-bin-win-cpu-x64.zip", "path": "bin/llama-b12032-cpu", "size": 24582754, "sha256": "5296f5d18bb7d422c7c26f4bb9bc796d9d4f41e1312a8c296cff475bdc60d0d4", "license": "MIT"},
+    {"id": "llama-vulkan", "kind": "zip", "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12032/llama-b12032-bin-win-vulkan-x64.zip", "path": "bin/llama-b12032-vulkan", "size": 37523450, "sha256": "19a8bbf269fa683ae7bc04f886c9c2a93e0655c2606f37d2b60069bf9e8bcc32", "license": "MIT"},
+    {"id": "qwen3.5-4b", "kind": "hf", "repo": "unsloth/Qwen3.5-4B-GGUF", "revision": "e87f176479d0855a907a41277aca2f8ee7a09523", "filename": "Qwen3.5-4B-Q4_K_M.gguf", "path": "gguf", "size": 2740937888, "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4", "license": "Apache-2.0"},
+    {"id": "qwen3.5-4b-mmproj", "kind": "hf", "repo": "unsloth/Qwen3.5-4B-GGUF", "revision": "e87f176479d0855a907a41277aca2f8ee7a09523", "filename": "mmproj-F16.gguf", "path": "gguf/qwen3.5-4b", "size": 672423616, "sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864", "license": "Apache-2.0"},
+    {"id": "qwen3.5-2b", "kind": "hf", "repo": "unsloth/Qwen3.5-2B-GGUF", "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae", "filename": "Qwen3.5-2B-Q4_K_M.gguf", "path": "gguf", "size": 1280835840, "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", "license": "Apache-2.0"},
+    {"id": "qwen3.5-0.8b", "kind": "hf", "repo": "unsloth/Qwen3.5-0.8B-GGUF", "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0", "filename": "Qwen3.5-0.8B-Q4_K_M.gguf", "path": "gguf", "size": 532517120, "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517", "license": "Apache-2.0"},
+    {"id": "gemma-4-e2b", "kind": "hf", "repo": "unsloth/gemma-4-E2B-it-GGUF", "revision": "0314792d7f1f7e229411f620751375812bb9faf2", "filename": "gemma-4-E2B-it-Q4_K_M.gguf", "path": "gguf", "size": 3106738272, "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8", "license": "Apache-2.0"},
+    {"id": "whisper-base", "kind": "hf-snapshot", "repo": "Systran/faster-whisper-base", "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66", "size": 148000000, "license": "MIT"},
+    {"id": "whisper-small", "kind": "hf-snapshot", "repo": "Systran/faster-whisper-small", "revision": "536b0662742c02347bc0e980a01041f333bce120", "size": 486000000, "license": "MIT"},
+    {"id": "librispeech-dummy", "kind": "hf", "repo": "hf-internal-testing/librispeech_asr_dummy", "repo_type": "dataset", "revision": "5be91486e11a2d616f4ec5db8d3fd248585ac07a", "filename": "clean/validation-00000-of-00001.parquet", "path": "data/librispeech_dummy", "size": 9200000, "sha256": null, "license": "CC-BY-4.0"},
+    {"id": "kokoro-int8", "kind": "url", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx", "path": "tts/kokoro-v1.0.int8.onnx", "size": 92361271, "sha256": null, "license": "Apache-2.0"},
+    {"id": "kokoro-voices", "kind": "url", "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin", "path": "tts/voices-v1.0.bin", "size": 28214398, "sha256": null, "license": "Apache-2.0"}
+  ]
+}

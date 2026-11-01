@@ -28,6 +28,11 @@ app = ["pydub>=0.25"]
 mcqgen = "mcqgen.cli:app"
 
 [dependency-groups]
+bench = [
+    "faster-whisper>=1.2.1",
+    "kokoro-onnx>=0.6.1",
+    "pyarrow>=26.0.0",
+]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.uv.sources]

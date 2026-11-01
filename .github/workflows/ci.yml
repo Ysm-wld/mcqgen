@@ -22,7 +22,7 @@ jobs:
         run: uv sync --locked
 
       - name: Lint
-        run: uv run ruff check src tests tools
+        run: uv run ruff check src tests tools benchmarks
 
       # Fast suite only: no model downloads. Golden-file tests skip because the
       # course PDFs and 2025 artifacts are not in the repository.
