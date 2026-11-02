@@ -142,6 +142,12 @@ def test_noun_chunk_terms_skip_zero_width_characters():
 def test_fixed_preset_turns_every_switch_on():
     default = PipelineConfig()
     changed = {k for k in PipelineConfig.model_fields if getattr(FIXED, k) != getattr(default, k)}
-    assert changed == {"relevance_method", "relevance_keep_fraction", "answer_candidates", "use_ner",
+    assert changed == {"ingestion", "relevance_method", "relevance_keep_fraction", "answer_candidates", "use_ner",
                        "answer_policy", "highlight_all_occurrences", "leak_repair_ignore_case",
-                       "selection", "distractor_source"}
+                       "selection", "candidate_multiplier", "distractor_source"}
+
+
+def test_shortlist_takes_sections_in_turn_and_keeps_order():
+    data = [sentence(f"s{i}", ["x"], score=sc, section=sec)
+            for i, (sc, sec) in enumerate([(0.9, 0), (0.8, 0), (0.7, 0), (0.2, 1), (0.6, 2)])]
+    assert [s.sentence for s in G.shortlist(data, 3)] == ["s0", "s3", "s4"]

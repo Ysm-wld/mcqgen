@@ -1,0 +1,844 @@
+{
+  "items": [
+    {
+      "id": "a3014eccaf",
+      "doc": "photosynthesis",
+      "header": "Document",
+      "question": "What is the name of the cycle that synthesizes sugars in plants?",
+      "options": [
+        "Calvin",
+        "plants",
+        "sugars",
+        "algae"
+      ],
+      "answer": "Calvin",
+      "source_sentence": "In plants, algae, and cyanobacteria, sugars are synthesized by a subsequent sequence of light-independent reactions called the Calvin cycle."
+    },
+    {
+      "id": "7c5be8dffd",
+      "doc": "software_development_process",
+      "header": "Document",
+      "question": "What defines a process for developing software?",
+      "options": [
+        "software development process",
+        "development",
+        "developing",
+        "software"
+      ],
+      "answer": "software development process",
+      "source_sentence": "A software development process prescribes a process for developing software."
+    },
+    {
+      "id": "e82a5b2f61",
+      "doc": "waterfall_model",
+      "header": "Systems analysis, requirements definition",
+      "question": "What does the proposed system include?",
+      "options": [
+        "user acceptance",
+        "end-user requirements",
+        "recognized alternatives",
+        "appropriate user proposals"
+      ],
+      "answer": "appropriate user proposals",
+      "source_sentence": "Analyze the proposed system: Find solutions to issues and prepare specifications, incorporating appropriate user proposals."
+    },
+    {
+      "id": "a8883df771",
+      "doc": "software_design_pattern",
+      "header": "History",
+      "question": "Who began to experiment with the idea of applying patterns to programming?",
+      "options": [
+        "Kent Beck",
+        "ward",
+        "beck",
+        "kent"
+      ],
+      "answer": "Kent Beck",
+      "source_sentence": "In 1987, Kent Beck and Ward Cunningham began experimenting with the idea of applying patterns to programming – specifically pattern languages – and presented their results at the OOPSLA conference that year."
+    },
+    {
+      "id": "88b3b97a87",
+      "doc": "ethernet_hub",
+      "header": "Gigabit Ethernet",
+      "question": "What bit Ethernet standard defines repeater hubs?",
+      "options": [
+        "Giga",
+        "products",
+        "gigabit",
+        "standards"
+      ],
+      "answer": "Giga",
+      "source_sentence": "Repeater hubs are defined in the standards for Gigabit Ethernet but commercial products have failed to appear due to the industry's transition to switching."
+    },
+    {
+      "id": "7e3c19b312",
+      "doc": "cell_biology",
+      "header": "Eukaryotes",
+      "question": "Multicellular organisms are made up of what type of cells?",
+      "options": [
+        "somatic cells",
+        "cells",
+        "cell",
+        "somatic"
+      ],
+      "answer": "somatic cells",
+      "source_sentence": "Multicellular organisms are made up of many different types of cell known overall as somatic cells."
+    },
+    {
+      "id": "60178c4cef",
+      "doc": "agile_software_development",
+      "header": "Agile software development practices",
+      "question": "What are some examples of agile software development practices?",
+      "options": [
+        "agile software development methods",
+        "agile software development methodologies",
+        "notable agile software development practices",
+        "Agile software development paradigms"
+      ],
+      "answer": "notable agile software development practices",
+      "source_sentence": "Some notable agile software development practices include:"
+    },
+    {
+      "id": "7c244e88e6",
+      "doc": "broadcast_domain",
+      "header": "Document",
+      "question": "What type of repeater is a member of the same broadcast domain?",
+      "options": [
+        "Ethernet",
+        "computer",
+        "connected",
+        "switch"
+      ],
+      "answer": "Ethernet",
+      "source_sentence": "In terms of current popular technologies, any computer connected to the same Ethernet repeater or switch is a member of the same broadcast domain."
+    },
+    {
+      "id": "35bbaa18fd",
+      "doc": "ethernet_hub",
+      "header": "Dual-speed hub",
+      "question": "What are these devices considered?",
+      "options": [
+        "hubs",
+        "hosts",
+        "speed",
+        "networks"
+      ],
+      "answer": "hubs",
+      "source_sentence": "These devices are considered hubs because the traffic between devices connected at the same speed is not switched."
+    },
+    {
+      "id": "9a0f648edc",
+      "doc": "enzyme",
+      "header": "Quantity",
+      "question": "What can change the rate of enzyme levels?",
+      "options": [
+        "enzyme malfunctions",
+        "Enzyme denaturation",
+        "enzyme degradation",
+        "Enzyme production"
+      ],
+      "answer": "enzyme degradation",
+      "source_sentence": "Enzyme levels can also be regulated by changing the rate of enzyme degradation."
+    },
+    {
+      "id": "59753aedff",
+      "doc": "mitochondrion",
+      "header": "History",
+      "question": "What was the mechanism behind?",
+      "options": [
+        "mitochondrial respiration",
+        "aerobic respiration",
+        "cellular respiration",
+        "cellular physiology"
+      ],
+      "answer": "cellular respiration",
+      "source_sentence": "In the following years, the mechanism behind cellular respiration was further elaborated, although its link to the mitochondria was not known."
+    },
+    {
+      "id": "f3e91d0f0c",
+      "doc": "software_engineering",
+      "header": "History",
+      "question": "What was the name of the list of services offered by companies in the June 1965 issue of?",
+      "options": [
+        "Computers and Automation",
+        "formally",
+        "companies",
+        "services"
+      ],
+      "answer": "Computers and Automation",
+      "source_sentence": "The term appeared in a list of services offered by companies in the June 1965 issue of \"Computers and Automation\" and was used more formally in the August 1966 issue of Communications of the ACM (Volume 9, number 8) in \"President's Letter to the ACM Membership\" by Anthony A. Oettinger."
+    },
+    {
+      "id": "61c4e5bb32",
+      "doc": "cell_biology",
+      "header": "Nucleus",
+      "question": "What is the nucleus?",
+      "options": [
+        "membrane-bound organelle",
+        "membrane-bound compartment",
+        "membrane-less organelles",
+        "membrane-bound vesicles"
+      ],
+      "answer": "membrane-bound organelle",
+      "source_sentence": "The nucleus is a membrane-bound organelle."
+    },
+    {
+      "id": "1b3d48c03b",
+      "doc": "immune_system",
+      "header": "Document",
+      "question": "In ancient plants and animals, what did other basic ?",
+      "options": [
+        "immune mechanisms evolved",
+        "immune",
+        "mechanisms",
+        "evolved"
+      ],
+      "answer": "immune mechanisms evolved",
+      "source_sentence": "Other basic immune mechanisms evolved in ancient plants and animals (eukaryotes) and remain in their modern descendants."
+    },
+    {
+      "id": "c93d0b1cda",
+      "doc": "mac_address",
+      "header": "Bit-reversed notation",
+      "question": "What is written in transmission order with least significant bit of each byte transmitted first?",
+      "options": [
+        "standard notation",
+        "ITU-T G.hn standard",
+        "identifier format",
+        "conventions"
+      ],
+      "answer": "standard notation",
+      "source_sentence": "The standard notation, also called canonical format, for MAC addresses is written in transmission order with the least significant bit of each byte transmitted first, and is used in the output of the ifconfig, ip address, and ipconfig commands, for example."
+    },
+    {
+      "id": "f9c96cd120",
+      "doc": "software_testing",
+      "header": "Sample process",
+      "question": "What do testers execute the software based on?",
+      "options": [
+        "test procedures",
+        "Software testing",
+        "test suite",
+        "test documents"
+      ],
+      "answer": "test documents",
+      "source_sentence": "Test execution: testers execute the software based on the plans and test documents then report any errors found to the development team."
+    },
+    {
+      "id": "f467852c63",
+      "doc": "broadcast_domain",
+      "header": "Further explanation",
+      "question": "What two domains do simple Ethernet and similar systems use a shared medium for communication?",
+      "options": [
+        "broadcast domains increases",
+        "direct data link layer communication",
+        "broadcast and collision domains",
+        "physical-layer network segment"
+      ],
+      "answer": "broadcast and collision domains",
+      "source_sentence": "The distinction between broadcast and collision domains comes about because simple Ethernet and similar systems use a shared medium for communication."
+    },
+    {
+      "id": "0596e0c14f",
+      "doc": "wide_area_network",
+      "header": "Private networks",
+      "question": "How can two branch offices communicate via the public Internet?",
+      "options": [
+        "computer network",
+        "different networks",
+        "public networks",
+        "private networks"
+      ],
+      "answer": "private networks",
+      "source_sentence": "Since two private networks, e.g., two branch offices, cannot directly communicate via the public Internet, the two networks must be bridged across the Internet via a virtual private network (VPN) or other form of IP tunnel that encapsulates packets, including their headers containing the private addresses, for transmission across the public network."
+    },
+    {
+      "id": "528103df4a",
+      "doc": "local_area_network",
+      "header": "Wireless LAN",
+      "question": "What topologies have been used at the data link layer and physical layer?",
+      "options": [
+        "LAN",
+        "bus",
+        "layer",
+        "ring"
+      ],
+      "answer": "LAN",
+      "source_sentence": "At the data link layer and physical layer, a wide variety of LAN topologies have been used, including ring, bus, mesh and star."
+    },
+    {
+      "id": "c563d3bab2",
+      "doc": "mitosis",
+      "header": "Interphase",
+      "question": "What are the phases that give the cell cues to proceed from one phase to another?",
+      "options": [
+        "cell",
+        "cell cycle checkpoints",
+        "checkpoints",
+        "cycle"
+      ],
+      "answer": "cell cycle checkpoints",
+      "source_sentence": "The phases follow one another in strict order and there are cell cycle checkpoints that give the cell cues to proceed or not, from one phase to another."
+    },
+    {
+      "id": "76b1402056",
+      "doc": "agile_software_development",
+      "header": "History",
+      "question": "Who wrote the Software Craftsmanship Manifesto?",
+      "options": [
+        "Martin",
+        "professional",
+        "working",
+        "wrote"
+      ],
+      "answer": "Martin",
+      "source_sentence": "In 2009, a group working with Martin wrote an extension of software development principles, the Software Craftsmanship Manifesto, to guide agile software development according to professional conduct and mastery."
+    },
+    {
+      "id": "9f289dcb5d",
+      "doc": "software_engineering",
+      "header": "Software engineering degree programs",
+      "question": "What degree does a small but growing number of practitioners have?",
+      "options": [
+        "software engineering profession",
+        "graduate software engineer",
+        "Software Engineering Institute",
+        "software engineering degrees"
+      ],
+      "answer": "software engineering degrees",
+      "source_sentence": "A small but growing number of practitioners have software engineering degrees."
+    },
+    {
+      "id": "97ce151ff3",
+      "doc": "cell_membrane",
+      "header": "Function",
+      "question": "What does the membrane maintain?",
+      "options": [
+        "cell theory",
+        "cell's environment",
+        "cellular function",
+        "cell potential"
+      ],
+      "answer": "cell potential",
+      "source_sentence": "The membrane also maintains the cell potential."
+    },
+    {
+      "id": "dc156d6b78",
+      "doc": "local_area_network",
+      "header": "Document",
+      "question": "Ethernet and Wi-Fi are the two most common technologies used for what?",
+      "options": [
+        "local area networks",
+        "local network connectivity",
+        "metropolitan area network",
+        "wide area network"
+      ],
+      "answer": "local area networks",
+      "source_sentence": "Ethernet and Wi-Fi are the two most common technologies used for local area networks; historical network technologies include ARCNET, Token Ring, and LocalTalk."
+    },
+    {
+      "id": "a6176e6e3a",
+      "doc": "unit_testing",
+      "header": "Document",
+      "question": "What is the term for unit testing?",
+      "options": [
+        "module testing",
+        "testing framework",
+        "software testing",
+        "test-related code"
+      ],
+      "answer": "module testing",
+      "source_sentence": "Unit testing, also known as component or module testing, is a form of software testing by which isolated source code is tested to validate expected behavior."
+    },
+    {
+      "id": "77b9a449b7",
+      "doc": "natural_selection",
+      "header": "By effect on a trait",
+      "question": "Selection has different effects on what traits?",
+      "options": [
+        "possible phenotypic values",
+        "different phenotypic variations",
+        "phenotype",
+        "phenotypic traits"
+      ],
+      "answer": "phenotypic traits",
+      "source_sentence": "Selection has different effects on phenotypic traits."
+    },
+    {
+      "id": "b137ac5caf",
+      "doc": "cell_membrane",
+      "header": "History",
+      "question": "Who proposed the lipid bilayer hypothesis?",
+      "options": [
+        "Gorter",
+        "grendel",
+        "bilayer",
+        "based"
+      ],
+      "answer": "Gorter",
+      "source_sentence": "The lipid bilayer hypothesis, proposed in 1925 by Gorter and Grendel, created speculation in the description of the cell membrane bilayer structure based on crystallographic studies and soap bubble observations."
+    },
+    {
+      "id": "757a4b01a2",
+      "doc": "natural_selection",
+      "header": "Document",
+      "question": "What has the growth of molecular genetics led to?",
+      "options": [
+        "evolutionary developmental biology",
+        "evolutionary",
+        "evolved",
+        "developmental"
+      ],
+      "answer": "evolutionary developmental biology",
+      "source_sentence": "Convergently, the growth of molecular genetics has led to evolutionary developmental biology, which compares the developmental processes of different organisms to infer how developmental processes evolved."
+    },
+    {
+      "id": "0de4f2f06b",
+      "doc": "router_computing",
+      "header": "Document",
+      "question": "Routers perform traffic directing functions on what?",
+      "options": [
+        "Internet",
+        "traffic",
+        "functions",
+        "routers"
+      ],
+      "answer": "Internet",
+      "source_sentence": "Routers perform the traffic directing functions on the Internet."
+    },
+    {
+      "id": "141514d0e5",
+      "doc": "software_development_process",
+      "header": "Process meta-models",
+      "question": "What does it model processes to manage, control, guide and monitor?",
+      "options": [
+        "software development",
+        "systems development",
+        "development process",
+        "software system"
+      ],
+      "answer": "software development",
+      "source_sentence": "It models processes to manage, control, guide, and monitor software development."
+    },
+    {
+      "id": "bb313fdd6f",
+      "doc": "router_computing",
+      "header": "Applications",
+      "question": "What type of routers are usually found in ISPs, academic and research facilities?",
+      "options": [
+        "Modern routers",
+        "sophisticated routers",
+        "Smaller routers",
+        "powerful routers"
+      ],
+      "answer": "powerful routers",
+      "source_sentence": "The most powerful routers are usually found in ISPs, academic and research facilities."
+    },
+    {
+      "id": "68ce28b12e",
+      "doc": "version_control",
+      "header": "History",
+      "question": "What was the name of the _____?",
+      "options": [
+        "Revision Control System",
+        "revision",
+        "control",
+        "versions"
+      ],
+      "answer": "Revision Control System",
+      "source_sentence": "The Revision Control System (RCS) followed in 1982 and, later, Concurrent Versions System (CVS) added network and concurrent development features to RCS."
+    },
+    {
+      "id": "63626ee513",
+      "doc": "protein_biosynthesis",
+      "header": "Addition of complex molecules",
+      "question": "What structure can post-translational modifications incorporate more complex molecules into?",
+      "options": [
+        "structural proteins",
+        "protein mis-folding",
+        "3D protein structure",
+        "folded protein structure"
+      ],
+      "answer": "folded protein structure",
+      "source_sentence": "Post-translational modifications can incorporate more complex, large molecules into the folded protein structure."
+    },
+    {
+      "id": "62d7ad48a3",
+      "doc": "computer_network",
+      "header": "Internet",
+      "question": "What type of protocol suite is based on?",
+      "options": [
+        "World Wide Web protocol",
+        "Internet Protocol Version",
+        "network protocols",
+        "Internet protocol suite"
+      ],
+      "answer": "Internet protocol suite",
+      "source_sentence": "It is based on the networking technologies of the Internet protocol suite."
+    },
+    {
+      "id": "5ecc0d0850",
+      "doc": "software_maintenance",
+      "header": "Categories of software maintenance",
+      "question": "What is a forward-looking modification of software after delivery?",
+      "options": [
+        "Corrective maintenance",
+        "Preventive maintenance",
+        "Adaptive maintenance",
+        "Perfective maintenance"
+      ],
+      "answer": "Preventive maintenance",
+      "source_sentence": "Preventive maintenance: forward-looking modification of software after delivery to ensure it continues to meet requirements or fix problems that have not manifested yet."
+    },
+    {
+      "id": "8e49fda803",
+      "doc": "computer_network",
+      "header": "ARPANET (1969 – 1974)",
+      "question": "Who sent memos to office colleagues discussing the concept of the Intergalactic Computer Network?",
+      "options": [
+        "computer",
+        "J",
+        "users",
+        "series"
+      ],
+      "answer": "J",
+      "source_sentence": "In 1962 and 1963, J. C. R. Licklider sent a series of memos to office colleagues discussing the concept of the \"Intergalactic Computer Network\", a computer network intended to allow general communications among computer users."
+    },
+    {
+      "id": "7a98124b70",
+      "doc": "unit_testing",
+      "header": "History",
+      "question": "What project was described as a similar approach in 1964?",
+      "options": [
+        "Mercury",
+        "units",
+        "described",
+        "project"
+      ],
+      "answer": "Mercury",
+      "source_sentence": "In 1964, a similar approach is described for the software of the Mercury project, where individual units developed by different programmers underwent \"unit tests\" before being integrated together."
+    },
+    {
+      "id": "ec1306d5b4",
+      "doc": "software_testing",
+      "header": "Roles",
+      "question": "Who can perform software testing?",
+      "options": [
+        "dedicated software testers",
+        "testers",
+        "software",
+        "testing"
+      ],
+      "answer": "dedicated software testers",
+      "source_sentence": "Software testing can also be performed by non-dedicated software testers."
+    },
+    {
+      "id": "75c8303a16",
+      "doc": "network_interface_controller",
+      "header": "Purpose",
+      "question": "What does the NIC provide physical access to a networking medium?",
+      "options": [
+        "data link layer standard",
+        "physical layer and data link layer device",
+        "specific physical layer",
+        "physical network interface"
+      ],
+      "answer": "physical layer and data link layer device",
+      "source_sentence": "The NIC is both a physical layer and data link layer device, as it provides physical access to a networking medium and, for IEEE 802 and similar networks, provides a low-level addressing system through the use of MAC addresses that are uniquely assigned to network interfaces."
+    },
+    {
+      "id": "cd95ff49bc",
+      "doc": "dna",
+      "header": "Base pairing",
+      "question": "What is critical for all the functions of DNA in organisms?",
+      "options": [
+        "complementary base pairs",
+        "adjacent base pairs",
+        "base pair complementarity",
+        "usual base pairs"
+      ],
+      "answer": "complementary base pairs",
+      "source_sentence": "This reversible and specific interaction between complementary base pairs is critical for all the functions of DNA in organisms."
+    },
+    {
+      "id": "96bf91de30",
+      "doc": "mitosis",
+      "header": "Prophase",
+      "question": "What does a cell inherit at cell division?",
+      "options": [
+        "chromosomal centromere",
+        "circular chromosomes",
+        "single centrosome",
+        "coordinating center"
+      ],
+      "answer": "single centrosome",
+      "source_sentence": "A cell inherits a single centrosome at cell division, which is duplicated by the cell before a new round of mitosis begins, giving a pair of centrosomes."
+    },
+    {
+      "id": "2df546c38d",
+      "doc": "network_interface_controller",
+      "header": "Implementation",
+      "question": "What type of cards are used to integrate the components of systems on a chip?",
+      "options": [
+        "cards",
+        "network interface cards",
+        "interface",
+        "network"
+      ],
+      "answer": "network interface cards",
+      "source_sentence": "A general trend in computer hardware is towards integrating the various components of systems on a chip, and this is also applied to network interface cards."
+    },
+    {
+      "id": "0697cb62f1",
+      "doc": "version_control",
+      "header": "Change",
+      "question": "The granularity of the modification considered a change varies between what?",
+      "options": [
+        "Centralized revision control systems",
+        "version control tool",
+        "version control systems",
+        "Distributed revision control systems"
+      ],
+      "answer": "version control systems",
+      "source_sentence": "The granularity of the modification considered a change varies between version control systems."
+    },
+    {
+      "id": "73cb27fa5d",
+      "doc": "waterfall_model",
+      "header": "Document",
+      "question": "The waterfall model is the earliest LC methodology?",
+      "options": [
+        "SD",
+        "sdlc",
+        "waterfall",
+        "model"
+      ],
+      "answer": "SD",
+      "source_sentence": "The waterfall model is the earliest SDLC methodology."
+    },
+    {
+      "id": "bfefa666ed",
+      "doc": "network_switch",
+      "header": "Overview",
+      "question": "What type of networks does the network switch play an integral role in?",
+      "options": [
+        "resulting local area network",
+        "small office/home broadband services",
+        "modern Ethernet local area networks",
+        "Simple Network Management Protocol"
+      ],
+      "answer": "modern Ethernet local area networks",
+      "source_sentence": "The network switch plays an integral role in most modern Ethernet local area networks (LANs)."
+    },
+    {
+      "id": "eeb13f7f3e",
+      "doc": "requirements_engineering",
+      "header": "Document",
+      "question": "What is a branch of systems engineering?",
+      "options": [
+        "Requirements management",
+        "requirements engineering process",
+        "Requirements elicitation",
+        "Requirements specification"
+      ],
+      "answer": "Requirements management",
+      "source_sentence": "Requirements management, which is a branch of systems engineering, is also indexed in the International Council on Systems Engineering (INCOSE) manuals."
+    },
+    {
+      "id": "8bd5413c03",
+      "doc": "wide_area_network",
+      "header": "Document",
+      "question": "What type of service providers provide connections from an organization's LAN to?",
+      "options": [
+        "Internet",
+        "connections",
+        "providers",
+        "service"
+      ],
+      "answer": "Internet",
+      "source_sentence": "Others, built by Internet service providers, provide connections from an organization's LAN to the Internet."
+    },
+    {
+      "id": "cbe326c16f",
+      "doc": "dna",
+      "header": "Replication",
+      "question": "What is adenosine triphosphate?",
+      "options": [
+        "ATP",
+        "triphosphates",
+        "adenosine",
+        "triphosphate"
+      ],
+      "answer": "ATP",
+      "source_sentence": "They use the chemical energy in nucleoside triphosphates, predominantly adenosine triphosphate (ATP), to break hydrogen bonds between bases and unwind the DNA double helix into single strands."
+    },
+    {
+      "id": "5d13818c32",
+      "doc": "immune_system",
+      "header": "Cell mediated immunity",
+      "question": "What type of cells have a role in modulating immune response?",
+      "options": [
+        "T cell activation",
+        "functional T cells",
+        "regulatory T cells",
+        "activated T cells"
+      ],
+      "answer": "regulatory T cells",
+      "source_sentence": "In addition there are regulatory T cells which have a role in modulating immune response."
+    },
+    {
+      "id": "a5b66af09b",
+      "doc": "protein_biosynthesis",
+      "header": "Document",
+      "question": "What typ_____ of mRNA is mRNA initially produc_____d?",
+      "options": [
+        "e",
+        "this",
+        "which",
+        "form"
+      ],
+      "answer": "e",
+      "source_sentence": "In eukaryotes, this mRNA is initially produced in a premature form (pre-mRNA) which undergoes post-transcriptional modifications to produce mature mRNA."
+    },
+    {
+      "id": "de370808ae",
+      "doc": "network_switch",
+      "header": "Overview",
+      "question": "What type of local area networks does the network switch play an integral role in?",
+      "options": [
+        "Ethernet",
+        "network",
+        "networks",
+        "lans"
+      ],
+      "answer": "Ethernet",
+      "source_sentence": "The network switch plays an integral role in most modern Ethernet local area networks (LANs)."
+    },
+    {
+      "id": "6e102740b4",
+      "doc": "collision_domain",
+      "header": "Document",
+      "question": "What dictates that only one device in the collision domain may transmit at any one time?",
+      "options": [
+        "channel access method",
+        "channel",
+        "method",
+        "access"
+      ],
+      "answer": "channel access method",
+      "source_sentence": "A channel access method dictates that only one device in the collision domain may transmit at any one time, and the other devices in the domain listen to the network and refrain from transmitting while others are already transmitting in order to avoid collisions."
+    },
+    {
+      "id": "52a7dbb2bf",
+      "doc": "mitochondrion",
+      "header": "Mitochondria may have a variety of shapes. A mitochondrion contains outer and inner membranes composed of phospholipid bilayers and proteins. The two membranes have different properties. Because of this double-membraned organization, there are five distinct parts to a mitochondrion",
+      "question": "What is the intermembrane space?",
+      "options": [
+        "inner mitochondrial membrane",
+        "membranes",
+        "mitochondrial",
+        "membrane"
+      ],
+      "answer": "inner mitochondrial membrane",
+      "source_sentence": "The outer mitochondrial membrane, The intermembrane space (the space between the outer and inner membranes), The inner mitochondrial membrane, The cristae space (formed by infoldings of the inner membrane), and The matrix (space within the inner membrane), which is a fluid."
+    },
+    {
+      "id": "6ac476d135",
+      "doc": "enzyme",
+      "header": "The top-level classification is",
+      "question": "What are non-related enzymes that have the same enzymatic activity called?",
+      "options": [
+        "homologous isofunctional enzymes",
+        "enzymes",
+        "isofunctional",
+        "enzymatic"
+      ],
+      "answer": "homologous isofunctional enzymes",
+      "source_sentence": "Non-homologous isofunctional enzymes Unrelated enzymes that have the same enzymatic activity have been called non-homologous isofunctional enzymes."
+    },
+    {
+      "id": "f65bbbb166",
+      "doc": "mac_address",
+      "header": "Document",
+      "question": "Who manages MAC addresses?",
+      "options": [
+        "Institute of Electrical and Electronics Engineers",
+        "electronics",
+        "institute",
+        "engineers"
+      ],
+      "answer": "Institute of Electrical and Electronics Engineers",
+      "source_sentence": "MAC addresses are formed according to the principles of two numbering spaces based on extended unique identifiers (EUIs) managed by the Institute of Electrical and Electronics Engineers (IEEE): EUI-48—which replaces the obsolete term MAC-48—and EUI-64."
+    },
+    {
+      "id": "40e493e2eb",
+      "doc": "software_design_pattern",
+      "header": "Document",
+      "question": "What can be viewed as formalized best practices that the programmer may use to solve common problems when designing software?",
+      "options": [
+        "Design patterns",
+        "architectural patterns",
+        "design motif",
+        "implementation patterns"
+      ],
+      "answer": "Design patterns",
+      "source_sentence": "Design patterns can be viewed as formalized best practices that the programmer may use to solve common problems when designing software."
+    },
+    {
+      "id": "03e708c682",
+      "doc": "photosynthesis",
+      "header": "On land",
+      "question": "What does RuBisCO have in the leaf?",
+      "options": [
+        "photosynthetic ability",
+        "photosynthetic capacity",
+        "greatest photosynthetic rates",
+        "photosynthetic system"
+      ],
+      "answer": "photosynthetic capacity",
+      "source_sentence": "The physical separation of RuBisCO from the oxygen-generating light reactions reduces photorespiration and increases CO2 fixation and, thus, the photosynthetic capacity of the leaf."
+    },
+    {
+      "id": "552a11a295",
+      "doc": "collision_domain",
+      "header": "Document",
+      "question": "What is shared among all devices on the collision domain?",
+      "options": [
+        "total network",
+        "network efficiency",
+        "network segment",
+        "Modern wired networks"
+      ],
+      "answer": "total network",
+      "source_sentence": "Because only one device may be transmitting at any one time, total network bandwidth is shared among all devices on the collision domain."
+    },
+    {
+      "id": "26c5062f24",
+      "doc": "software_maintenance",
+      "header": "History",
+      "question": "What is the term for software evolution?",
+      "options": [
+        "called software evolution",
+        "software",
+        "functionality",
+        "evolution"
+      ],
+      "answer": "called software evolution",
+      "source_sentence": "This type of change, and others that expand functionality, is often called software evolution instead of maintenance."
+    },
+    {
+      "id": "5eab15171f",
+      "doc": "requirements_engineering",
+      "header": "Document",
+      "question": "What is the index for Requirements Management?",
+      "options": [
+        "International Council on Systems Engineering",
+        "engineering",
+        "systems",
+        "council"
+      ],
+      "answer": "International Council on Systems Engineering",
+      "source_sentence": "Requirements management, which is a branch of systems engineering, is also indexed in the International Council on Systems Engineering (INCOSE) manuals."
+    }
+  ]
+}

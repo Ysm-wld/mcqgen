@@ -39,6 +39,15 @@ class PipelineConfig(BaseModel):
         revision="9fdee3255929ba5f0b9d45e76e1e0184f664a368",
     )
 
+    # --- stage 1: ingestion ----------------------------------------------------
+    # "legacy": the 2025 extractor (extract.py). "robust": type sniffing, limits, typed
+    # errors, layout-based PDF headers, DOCX tables, OCR fallback (ingest.py).
+    ingestion: Literal["legacy", "robust"] = "legacy"
+    max_file_mb: int = 50
+    max_pages: int = 300
+    # Robust ingestion parses in a child process; 0 parses in-process (tests, debugging).
+    parse_timeout_s: int = 120
+
     # --- stage 2: enrichment ---------------------------------------------------
     min_sentence_chars: int = 15
     keyphrase_ngram_range: tuple[int, int] = (1, 3)
@@ -74,6 +83,9 @@ class PipelineConfig(BaseModel):
     # "document_order": stop at the mcq_target-th accepted item (2025). "ranked_coverage":
     # build every candidate, then pick by relevance, one section at a time, no repeated answers.
     selection: Literal["document_order", "ranked_coverage"] = "document_order"
+    # ranked_coverage only: build items for at most multiplier x mcq_target shortlisted
+    # sentences (most relevant, sections in turn). None builds every kept sentence.
+    candidate_multiplier: int | None = None
     # "sentence": most similar words of the answer's own sentence + WordNet (2025).
     # "document": noun phrases from the whole document, no overlap with the answer,
     # similarity inside a plausibility band.

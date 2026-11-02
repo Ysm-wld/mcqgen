@@ -2,7 +2,7 @@
 
 Turns lecture material (`.pdf`, `.docx`, `.txt`) into multiple-choice questions with a three-stage NLP pipeline, and measures the result with a reproducible evaluation harness.
 
-> **Status:** milestone M0 of the [transformation roadmap](docs/PROJECT_TRANSFORMATION_ROADMAP.md) (foundation + hardware feasibility spike).
+> **Status:** milestone M1 of the [transformation roadmap](docs/PROJECT_TRANSFORMATION_ROADMAP.md) (quality fixes, robust ingestion, open corpus, rating kit). M0 hardware budget: [`results/m0_feasibility/`](results/m0_feasibility/).
 > The 2025 team course project's notebook has been ported into a tested package that reproduces the 2025 run's sentence selection and all of its questions and answers (distractor choice was non-deterministic in 2025 and is now seeded). That pipeline is the measured baseline for every later change.
 > Phase 1 reports: [`docs/ENVIRONMENT_AND_PROJECT_STATE.md`](docs/ENVIRONMENT_AND_PROJECT_STATE.md) · hardware budget: [`results/m0_feasibility/`](results/m0_feasibility/)
 
@@ -32,6 +32,19 @@ uv run pytest -m slow                                    # reproduction test vs 
 
 Override pipeline settings with a JSON file (`--config cfg.json`), using any field of `PipelineConfig`, e.g. `{"relevance_threshold": 0.4, "mcq_target": 20}`.
 
+### Presets (M1)
+
+| Config | What it is |
+|---|---|
+| `configs/classic.json` | The 2025 pipeline, unchanged (the baseline; the default). |
+| `configs/classic-fixed.json` | Same models with every M1 fix on: robust ingestion (type sniffing, typed errors, layout headers, OCR fallback), verbatim noun-phrase answers, centroid relevance, ranked section-by-section selection, document-wide distractors without answer overlap. |
+| `configs/ablations/*.json` | One group of fixes each, to measure fixes separately. |
+
+```bash
+uv run mcqgen run lecture.pdf --config configs/classic-fixed.json
+uv sync --extra ocr        # optional: OCR for scanned PDFs (RapidOCR)
+```
+
 ## Data and licensing
 
 The three 2025 course PDFs and every file containing text extracted from them (`legacy/*.json`, `results/baseline/`, notebook outputs) are **kept locally and never committed**: their redistribution rights are unconfirmed. Tests that need them skip in a fresh clone, and `tools/check_no_course_data.py` (run in CI) fails if any of them become tracked. Notebooks are committed without outputs through a git clean filter; enable it once per clone:
@@ -41,12 +54,25 @@ git config filter.nbstrip.clean "python tools/nbstrip.py"
 git config filter.nbstrip.smudge cat
 ```
 
-An openly licensed replacement corpus is planned for M1.
+The openly licensed evaluation corpus is `data/open/wikipedia/`: 30 English Wikipedia articles (CC BY-SA 4.0; titles, revision ids and attribution in `manifest.json`), fetched by `tools/build_open_corpus.py`.
+
+## Robustness and human rating
+
+```bash
+uv run python tools/fuzz_ingest.py --make    # 115 hostile/unusual files + open corpus as TXT/PDF/DOCX → results/m1_robustness/
+uv run python tools/label/make_batch.py runs/<A> runs/<B> --per-run 30 --out data/labels/batch.json
+# open tools/label/label.html, rate, export; then:
+uv run python tools/label/score_labels.py data/labels/batch.json data/labels/labels.json
+uv run python tools/compare_runs.py runs/<A> runs/<B>     # automatic metrics side by side
+```
+
+Rating rubric: [`docs/GOLD_SET_GUIDE.md`](docs/GOLD_SET_GUIDE.md).
 
 ## Layout
 
 ```
-src/mcqgen/        package: config · settings · schemas · extract · enrich · generate · pipeline · metrics · evaluate · cli
+src/mcqgen/        package: config · settings · schemas · extract · ingest · enrich · generate · pipeline · metrics · evaluate · cli
+configs/           presets: classic (2025 baseline), classic-fixed (M1), ablations/
 tests/             unit tests + slow reproduction test against legacy/
 benchmarks/m0/     hardware feasibility spike: local LLM/VLM, ASR, TTS, encoders (see results/m0_feasibility/)
 tools/             git filter for notebooks, course-data guard

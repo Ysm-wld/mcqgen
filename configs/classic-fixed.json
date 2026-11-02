@@ -1,4 +1,5 @@
 {
+  "ingestion": "robust",
   "relevance_method": "centroid",
   "relevance_keep_fraction": 0.6,
   "answer_candidates": "noun_chunks",
@@ -7,5 +8,6 @@
   "highlight_all_occurrences": false,
   "leak_repair_ignore_case": true,
   "selection": "ranked_coverage",
-  "distractor_source": "document"
+  "distractor_source": "document",
+  "candidate_multiplier": 4
 }

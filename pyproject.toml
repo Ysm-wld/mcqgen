@@ -23,6 +23,9 @@ dependencies = [
 [project.optional-dependencies]
 # Only the legacy Tkinter app needs this.
 app = ["pydub>=0.25"]
+ocr = [
+    "rapidocr-onnxruntime>=1.4.4",
+]
 
 [project.scripts]
 mcqgen = "mcqgen.cli:app"

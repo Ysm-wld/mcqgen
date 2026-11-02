@@ -1,0 +1,47 @@
+{
+  "spacy_model": "en_core_web_sm",
+  "embedder": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "ner": {
+    "name": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
+  },
+  "qg": {
+    "name": "valhalla/t5-small-qg-hl",
+    "revision": "9fdee3255929ba5f0b9d45e76e1e0184f664a368"
+  },
+  "ingestion": "robust",
+  "max_file_mb": 50,
+  "max_pages": 300,
+  "parse_timeout_s": 120,
+  "min_sentence_chars": 15,
+  "keyphrase_ngram_range": [
+    1,
+    3
+  ],
+  "keyphrase_top_n": 5,
+  "global_context_chars": 2048,
+  "relevance_threshold": 0.5,
+  "relevance_method": "centroid",
+  "relevance_keep_fraction": 0.6,
+  "answer_candidates": "noun_chunks",
+  "use_ner": false,
+  "mcq_target": 7,
+  "qg_max_new_tokens": 256,
+  "distractor_top_k": 5,
+  "n_distractors": 3,
+  "min_question_words": 3,
+  "answer_policy": "first_verbatim",
+  "highlight_all_occurrences": false,
+  "leak_repair_ignore_case": true,
+  "selection": "ranked_coverage",
+  "candidate_multiplier": 4,
+  "distractor_source": "document",
+  "distractor_similarity_band": [
+    0.25,
+    0.85
+  ],
+  "seed": 13
+}

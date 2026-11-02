@@ -14,6 +14,7 @@ from .config import PipelineConfig
 from .enrich import document_terms, enrich
 from .extract import extract_sections
 from .generate import generate_mcqs
+from .ingest import ingest, ingest_isolated
 from .schemas import EnrichedSentence, GenerationResult, Section
 
 log = logging.getLogger(__name__)
@@ -23,6 +24,7 @@ SECTIONS_FILE = "structured_output.json"
 ENRICHED_FILE = "processed_stage2.json"
 MCQS_FILE = "final_mcqs.json"
 REJECTIONS_FILE = "rejections.json"
+INGEST_FILE = "ingest.json"
 
 
 @dataclass
@@ -33,6 +35,8 @@ class PipelineResult:
     n_sentences_total: int
     generation: GenerationResult
     timings_s: dict[str, float] = field(default_factory=dict)
+    # Robust ingestion only: detected format, page and OCR counts, user-facing warnings.
+    ingest_info: dict = field(default_factory=dict)
 
 
 def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
@@ -40,7 +44,16 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
     timings: dict[str, float] = {}
 
     t = time.perf_counter()
-    sections = extract_sections(path)
+    info: dict = {}
+    if cfg.ingestion == "robust":
+        ingested = (ingest_isolated if cfg.parse_timeout_s else ingest)(path, cfg)
+        sections = ingested.sections
+        info = {"format": ingested.format, "pages": ingested.pages,
+                "ocr_pages": ingested.ocr_pages, "warnings": ingested.warnings}
+        for w in ingested.warnings:
+            log.warning("%s: %s", path.name, w, extra={"doc": path.name, "stage": "extract"})
+    else:
+        sections = extract_sections(path)
     timings["extract"] = time.perf_counter() - t
     log.info("%s: %d sections", path.name, len(sections),
              extra={"doc": path.name, "stage": "extract", "n_sections": len(sections),
@@ -63,7 +76,7 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
                     "n_rejected": len(generation.rejections),
                     "seconds": round(timings["generate"], 3)})
 
-    return PipelineResult(path, sections, enriched, n_total, generation, timings)
+    return PipelineResult(path, sections, enriched, n_total, generation, timings, info)
 
 
 def _dump(items: list[BaseModel], path: Path) -> None:
@@ -79,4 +92,7 @@ def write_artifacts(result: PipelineResult, out_dir: str | Path) -> Path:
     _dump(result.enriched, out / ENRICHED_FILE)
     _dump(result.generation.mcqs, out / MCQS_FILE)
     _dump(result.generation.rejections, out / REJECTIONS_FILE)
+    if result.ingest_info:
+        (out / INGEST_FILE).write_text(json.dumps(result.ingest_info, indent=2, ensure_ascii=False),
+                                       encoding="utf-8")
     return out

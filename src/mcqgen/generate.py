@@ -18,6 +18,7 @@ from __future__ import annotations
 import logging
 import random
 import re
+from dataclasses import dataclass
 
 from . import models
 from .config import PipelineConfig
@@ -79,7 +80,27 @@ def embedding_distractors(answer: str, context: str, cfg: PipelineConfig) -> lis
     return out
 
 
-def document_distractors(answer: str, question: str, pool: list[str],
+@dataclass
+class TermPool:
+    """A document's candidate distractor terms (one per normalised form), embedded once."""
+
+    terms: list[str]
+    embeddings: object
+
+    @classmethod
+    def build(cls, raw: list[str], cfg: PipelineConfig) -> TermPool:
+        seen: set[frozenset[str]] = set()
+        unique = []
+        for c in raw:
+            key = terms(c)
+            if key and key not in seen:
+                seen.add(key)
+                unique.append(c)
+        embs = models.embedder(cfg.embedder).encode(unique, convert_to_tensor=True, batch_size=64) if unique else None
+        return cls(unique, embs)
+
+
+def document_distractors(answer: str, question: str, pool: TermPool | list[str],
                          cfg: PipelineConfig) -> list[str]:
     """Distractors from the whole document's noun phrases.
 
@@ -89,22 +110,17 @@ def document_distractors(answer: str, question: str, pool: list[str],
     word of the answer's length are preferred; the length rule is relaxed only if too
     few remain. Chosen distractors may not overlap each other.
     """
-    question_lower = question.lower()
-    seen: set[frozenset[str]] = set()
-    cands = []
-    for c in pool:
-        key = terms(c)
-        if not key or key in seen or distractor_overlaps_answer(c, answer) or c.lower() in question_lower:
-            continue
-        seen.add(key)
-        cands.append(c)
-    if not cands:
+    if not isinstance(pool, TermPool):
+        pool = TermPool.build(pool, cfg)
+    if not pool.terms:
         return []
-    model = models.embedder(cfg.embedder)
-    sims = models.cos_sim(model.encode(answer, convert_to_tensor=True),
-                          model.encode(cands, convert_to_tensor=True))[0].tolist()
+    sims = models.cos_sim(models.embedder(cfg.embedder).encode(answer, convert_to_tensor=True),
+                          pool.embeddings)[0].tolist()
+    question_lower = question.lower()
     lo, hi = cfg.distractor_similarity_band
-    ranked = sorted(((s, c) for s, c in zip(sims, cands) if lo <= s <= hi), reverse=True)
+    ranked = sorted(((s, c) for s, c in zip(sims, pool.terms)
+                     if lo <= s <= hi and not distractor_overlaps_answer(c, answer)
+                     and c.lower() not in question_lower), reverse=True)
     n_words = len(answer.split())
     out: list[str] = []
     for strict in (True, False):
@@ -157,7 +173,7 @@ def choose_answer(entry: EnrichedSentence, cfg: PipelineConfig) -> tuple[str, st
 
 
 def build_item(entry: EnrichedSentence, cfg: PipelineConfig, rng: random.Random,
-               pool: list[str] | None) -> MCQ | Rejection:
+               pool: list[str] | TermPool | None) -> MCQ | Rejection:
     """One MCQ from one enriched sentence, or the reason it could not be built."""
 
     def reject(answer: str, reason: str, question: str = "") -> Rejection:
@@ -228,11 +244,31 @@ def select_ranked(items: list[tuple[EnrichedSentence, MCQ]], target: int) -> lis
     return [mcq for _, mcq in sorted(chosen, key=lambda t: t[0])]
 
 
+def shortlist(sentences: list[EnrichedSentence], k: int) -> list[EnrichedSentence]:
+    """The k most relevant sentences, taking sections in turn (document order kept), so
+    ranked selection builds a bounded number of candidate items on long documents."""
+    if len(sentences) <= k:
+        return sentences
+    by_section: dict[object, list[tuple[float, int]]] = {}
+    for pos, s in enumerate(sentences):
+        key = s.section_index if s.section_index is not None else s.header
+        by_section.setdefault(key, []).append((s.relevance_score, pos))
+    queues = sorted((sorted(v, reverse=True) for v in by_section.values()), key=lambda q: -q[0][0])
+    picked: list[int] = []
+    while len(picked) < k:
+        for queue in queues:
+            if queue and len(picked) < k:
+                picked.append(queue.pop(0)[1])
+    return [sentences[i] for i in sorted(picked)]
+
+
 def generate_mcqs(sentences: list[EnrichedSentence], cfg: PipelineConfig,
-                  pool: list[str] | None = None) -> GenerationResult:
+                  pool: list[str] | TermPool | None = None) -> GenerationResult:
     """`pool`: the document's candidate terms, used when distractor_source="document"."""
     rng = random.Random(cfg.seed)
     rejections: list[Rejection] = []
+    if cfg.distractor_source == "document" and pool is not None:
+        pool = TermPool.build(pool, cfg)  # embed the document's terms once, not per item
 
     if cfg.selection == "document_order":
         mcqs: list[MCQ] = []
@@ -243,6 +279,8 @@ def generate_mcqs(sentences: list[EnrichedSentence], cfg: PipelineConfig,
             (mcqs if isinstance(item, MCQ) else rejections).append(item)
         return GenerationResult(mcqs=mcqs, rejections=rejections)
 
+    if cfg.candidate_multiplier:
+        sentences = shortlist(sentences, cfg.candidate_multiplier * cfg.mcq_target)
     built: list[tuple[EnrichedSentence, MCQ]] = []
     for entry in sentences:
         item = build_item(entry, cfg, rng, pool)

@@ -101,18 +101,19 @@ def render(path: Path, title: str) -> None:
         doc.add_heading(b, level=1) if h else doc.add_paragraph(b.replace("\n", " "))
     doc.save(RENDERED / f"{path.stem}.docx")
 
-    pdf = pymupdf.open()
-    page, y = pdf.new_page(), 72
-    for text, size, bold in [(title, 20, True)] + [(b.replace("\n", " "), 14 if h else 11, h)
-                                                     for b, h in zip(blocks, is_heading)]:
-        font = "hebo" if bold else "helv"
-        rect = pymupdf.Rect(72, y, 540, 770)
-        spare = page.insert_textbox(rect, text, fontsize=size, fontname=font)
-        if spare < 0:  # did not fit: new page and retry (long paragraphs may still be cut)
-            page, y = pdf.new_page(), 72
-            spare = page.insert_textbox(pymupdf.Rect(72, y, 540, 770), text, fontsize=size, fontname=font)
-        y = 770 - max(spare, 0) + size * 0.8
-    pdf.save(RENDERED / f"{path.stem}.pdf")
+    from html import escape
+
+    body = "".join(f"<h2>{escape(b)}</h2>" if h else f"<p>{escape(b.replace(chr(10), ' '))}</p>"
+                   for b, h in zip(blocks, is_heading))
+    story = pymupdf.Story(f"<h1>{escape(title)}</h1>{body}")
+    writer = pymupdf.DocumentWriter(str(RENDERED / f"{path.stem}.pdf"))
+    mediabox, where, more = pymupdf.paper_rect("a4"), pymupdf.Rect(72, 72, 523, 770), True
+    while more:
+        device = writer.begin_page(mediabox)
+        more, _ = story.place(where)
+        story.draw(device)
+        writer.end_page()
+    writer.close()
 
 
 def main() -> None:

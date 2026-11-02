@@ -1,0 +1,24 @@
+{
+  "python": "3.11.1",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "mcqgen": "0.2.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "sentence-transformers": "3.4.1",
+    "keybert": "0.9.0",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "nltk": "3.10.4",
+    "pymupdf": "2.0"
+  },
+  "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dslim/bert-base-NER": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "valhalla/t5-small-qg-hl": "9fdee3255929ba5f0b9d45e76e1e0184f664a368"
+  },
+  "git": {
+    "commit": "fbc6a8f4081bae562b108d9d30b9f7b1eb288f32",
+    "dirty": true
+  }
+}

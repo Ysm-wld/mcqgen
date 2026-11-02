@@ -68,7 +68,15 @@ def run(
     from .pipeline import write_artifacts
 
     cfg = PipelineConfig.load(config).overrides(mcq_target=n, seed=seed)
-    result = run_pipeline(document, cfg)
+    from .ingest import IngestError
+
+    try:
+        result = run_pipeline(document, cfg)
+    except IngestError as e:
+        typer.echo(f"error ({e.code}): {e}", err=True)
+        raise typer.Exit(2) from None
+    for warning in result.ingest_info.get("warnings", []):
+        typer.echo(f"warning: {warning}", err=True)
     out_dir = write_artifacts(result, out or Path("outputs") / document.stem)
     for i, q in enumerate(result.generation.mcqs, 1):
         typer.echo(f"\nQ{i} [{q.header}] {q.question}")

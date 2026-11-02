@@ -22,6 +22,7 @@ from importlib import metadata
 from pathlib import Path
 
 from .config import ModelSpec, PipelineConfig
+from .ingest import IngestError
 from .metrics import compute_metrics
 from .pipeline import ENRICHED_FILE, MCQS_FILE, SECTIONS_FILE, run, write_artifacts
 from .schemas import MCQ, EnrichedSentence, Section
@@ -98,19 +99,28 @@ def evaluate(docs: list[Path], cfg: PipelineConfig, label: str, runs_dir: Path) 
     (run_dir / "config.json").write_text(cfg.model_dump_json(indent=2), encoding="utf-8")
 
     per_doc: dict[str, dict] = {}
+    errors: dict[str, dict] = {}
     for doc in docs:
-        result = run(doc, cfg)
+        try:
+            result = run(doc, cfg)
+        except IngestError as e:  # an unreadable document is a result, not a crash
+            errors[doc.name] = {"code": e.code, "message": str(e)}
+            continue
         write_artifacts(result, run_dir / "docs" / doc.stem)
         m = compute_metrics(
             result.sections, result.generation.mcqs, result.enriched, result.generation.rejections,
             result.n_sentences_total, result.generation.unexamined, result.generation.unselected,
         )
         m["seconds"] = {k: round(v, 2) for k, v in result.timings_s.items()}
+        if result.ingest_info.get("warnings"):
+            m["ingest_warnings"] = result.ingest_info["warnings"]
         per_doc[doc.name] = m
 
     # Written after the run so the resolved model commits are known.
     (run_dir / "environment.json").write_text(json.dumps(environment(cfg), indent=2), encoding="utf-8")
     metrics = {"label": label, "documents": per_doc, "aggregate": aggregate(per_doc)}
+    if errors:
+        metrics["errors"] = errors
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return run_dir
 
