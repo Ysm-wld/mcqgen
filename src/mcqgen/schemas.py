@@ -51,3 +51,5 @@ class GenerationResult(BaseModel):
     rejections: list[Rejection] = Field(default_factory=list)
     # Sentences never examined because mcq_target was reached first.
     unexamined: int = 0
+    # Valid items built but not chosen (selection="ranked_coverage" builds every candidate).
+    unselected: int = 0

@@ -1,14 +1,16 @@
 """Pipeline configuration.
 
-Defaults reproduce the original 2025 notebook (legacy/final_notebook.ipynb) exactly,
-so a default run is the project's *baseline*. Change values here (or via a JSON file
-passed to the CLI) to run experiments against it.
+Defaults reproduce the original 2025 notebook (legacy/final_notebook.ipynb), so a default
+run is the project's *baseline*. Each M1 fix is a separate switch whose default is the
+2025 behaviour; `configs/classic-fixed.json` turns them all on. Switching one at a time
+measures each fix on its own.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -43,6 +45,16 @@ class PipelineConfig(BaseModel):
     keyphrase_top_n: int = 5
     global_context_chars: int = 2048
     relevance_threshold: float = 0.5
+    # "prefix": cosine to the first `global_context_chars` of the document (2025 behaviour,
+    # biased to the start). "centroid": cosine to the mean of all sentence embeddings.
+    relevance_method: Literal["prefix", "centroid"] = "prefix"
+    # If set, keep this fraction of sentences by relevance rank instead of using the
+    # absolute threshold (centroid scores sit on a different scale from prefix scores).
+    relevance_keep_fraction: float | None = None
+    # "keybert": free n-grams with stopwords removed, often not real spans (2025).
+    # "noun_chunks": spaCy noun chunks ranked by similarity to the sentence; always spans.
+    answer_candidates: Literal["keybert", "noun_chunks"] = "keybert"
+    use_ner: bool = True
 
     # --- stage 3: generation ---------------------------------------------------
     mcq_target: int = 7
@@ -52,6 +64,21 @@ class PipelineConfig(BaseModel):
     distractor_top_k: int = 5
     n_distractors: int = 3
     min_question_words: int = 3
+    # "first": candidate[0], rejected if not verbatim (2025). "first_verbatim": first
+    # candidate that occurs verbatim in the sentence.
+    answer_policy: Literal["first", "first_verbatim"] = "first"
+    # 2025 highlighted every occurrence of the answer, which garbles repeated terms.
+    highlight_all_occurrences: bool = True
+    # 2025 detected a leaked answer case-insensitively but blanked it case-sensitively.
+    leak_repair_ignore_case: bool = False
+    # "document_order": stop at the mcq_target-th accepted item (2025). "ranked_coverage":
+    # build every candidate, then pick by relevance, one section at a time, no repeated answers.
+    selection: Literal["document_order", "ranked_coverage"] = "document_order"
+    # "sentence": most similar words of the answer's own sentence + WordNet (2025).
+    # "document": noun phrases from the whole document, no overlap with the answer,
+    # similarity inside a plausibility band.
+    distractor_source: Literal["sentence", "document"] = "sentence"
+    distractor_similarity_band: tuple[float, float] = (0.25, 0.85)
 
     # --- reproducibility --------------------------------------------------------
     seed: int = 13

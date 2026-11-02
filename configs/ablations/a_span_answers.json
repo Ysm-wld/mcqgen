@@ -1,0 +1,5 @@
+{
+  "answer_candidates": "noun_chunks",
+  "use_ner": false,
+  "answer_policy": "first_verbatim"
+}

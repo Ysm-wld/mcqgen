@@ -31,7 +31,7 @@ PACKAGES = ["mcqgen", "torch", "transformers", "sentence-transformers", "keybert
 
 # Counts are summed across documents; these rates are re-derived from summed parts.
 _SUMMED = ["n_sections", "n_mcqs", "n_sentences_total", "n_sentences_kept", "n_rejected",
-           "n_unexamined", "sections_with_kept_sentences"]
+           "n_unexamined", "n_unselected", "sections_with_kept_sentences", "duplicate_answer_count"]
 
 
 def resolved_revision(spec: ModelSpec) -> str | None:
@@ -73,15 +73,15 @@ def environment(cfg: PipelineConfig) -> dict:
 def aggregate(per_doc: dict[str, dict]) -> dict:
     docs = list(per_doc.values())
     agg: dict = {k: sum(d.get(k) or 0 for d in docs) for k in _SUMMED}
-    n_mcqs = agg["n_mcqs"]
-    agg["yield_rate"] = round(n_mcqs / (n_mcqs + agg["n_rejected"]), 4) if n_mcqs + agg["n_rejected"] else None
+    built = agg["n_mcqs"] + agg["n_unselected"]
+    agg["yield_rate"] = round(built / (built + agg["n_rejected"]), 4) if built + agg["n_rejected"] else None
     # Rates weighted by how many MCQs each document contributed (micro-average).
     for key in ["option_validity_rate", "distractor_duplicate_rate", "distractor_answer_overlap_rate",
                 "answer_leak_rate", "answer_verbatim_in_source_rate", "cloze_rate"]:
         vals = [(d[key], d["n_mcqs"]) for d in docs if d.get(key) is not None]
         agg[key] = round(sum(v * w for v, w in vals) / sum(w for _, w in vals), 4) if vals and sum(w for _, w in vals) else None
     # Coverage is a per-document property, so it is macro-averaged.
-    for key in ["section_coverage", "mean_source_position"]:
+    for key in ["section_coverage", "section_coverage_attainable", "mean_source_position"]:
         vals = [d[key] for d in docs if d.get(key) is not None]
         agg[key] = round(sum(vals) / len(vals), 4) if vals else None
     reasons: dict[str, int] = {}
@@ -103,7 +103,7 @@ def evaluate(docs: list[Path], cfg: PipelineConfig, label: str, runs_dir: Path) 
         write_artifacts(result, run_dir / "docs" / doc.stem)
         m = compute_metrics(
             result.sections, result.generation.mcqs, result.enriched, result.generation.rejections,
-            result.n_sentences_total, result.generation.unexamined,
+            result.n_sentences_total, result.generation.unexamined, result.generation.unselected,
         )
         m["seconds"] = {k: round(v, 2) for k, v in result.timings_s.items()}
         per_doc[doc.name] = m

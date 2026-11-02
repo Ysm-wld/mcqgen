@@ -11,7 +11,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from .config import PipelineConfig
-from .enrich import enrich
+from .enrich import document_terms, enrich
 from .extract import extract_sections
 from .generate import generate_mcqs
 from .schemas import EnrichedSentence, GenerationResult, Section
@@ -55,7 +55,8 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
                     "n_kept": len(enriched), "seconds": round(timings["enrich"], 3)})
 
     t = time.perf_counter()
-    generation = generate_mcqs(enriched, cfg)
+    pool = document_terms(sections, cfg) if cfg.distractor_source == "document" else None
+    generation = generate_mcqs(enriched, cfg, pool)
     timings["generate"] = time.perf_counter() - t
     log.info("%s: %d MCQs, %d rejected", path.name, len(generation.mcqs), len(generation.rejections),
              extra={"doc": path.name, "stage": "generate", "n_mcqs": len(generation.mcqs),

@@ -1,0 +1,4 @@
+{
+  "relevance_method": "centroid",
+  "relevance_keep_fraction": 0.6
+}

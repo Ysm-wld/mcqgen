@@ -2,6 +2,7 @@ import pytest
 
 from mcqgen.evaluate import aggregate
 from mcqgen.metrics import compute_metrics, distractor_overlaps_answer
+from mcqgen.schemas import MCQ, Section
 
 
 def test_legacy_run_metrics_match_audit(legacy_sections, legacy_enriched, legacy_mcqs):
@@ -28,14 +29,7 @@ def test_aggregate_micro_averages_by_mcq_count():
     assert agg["yield_rate"] == 0.8
 
 
-# --- the overlap rule: enabled once distractor_overlaps_answer is implemented ---------
-
-def _overlap_or_skip(d, a):
-    try:
-        return distractor_overlaps_answer(d, a)
-    except NotImplementedError:
-        pytest.skip("distractor_overlaps_answer not implemented yet")
-
+# --- the overlap rule ----------------------------------------------------------------
 
 @pytest.mark.parametrize(
     "distractor, answer",
@@ -44,10 +38,12 @@ def _overlap_or_skip(d, a):
         ("specification", "program specification"),
         ("Software", "software"),                # same word, different case
         ("software process", "process"),          # answer inside the distractor
+        ("routers", "the router"),                # plural and article ignored
+        ("Switch1", "Switches"),                  # numbered label of the same thing
     ],
 )
 def test_overlap_detected(distractor, answer):
-    assert _overlap_or_skip(distractor, answer) is True
+    assert distractor_overlaps_answer(distractor, answer) is True
 
 
 @pytest.mark.parametrize(
@@ -55,7 +51,23 @@ def test_overlap_detected(distractor, answer):
     [
         ("router", "switch"),
         ("broadcast", "multicast"),               # shares letters, not a word
+        ("software engineering", "software process"),  # shares a word, neither contains the other
+        ("access", "address"),                    # 'ss' endings are not plurals
+        ("", "switch"),
     ],
 )
 def test_distinct_terms_do_not_overlap(distractor, answer):
-    assert _overlap_or_skip(distractor, answer) is False
+    assert distractor_overlaps_answer(distractor, answer) is False
+
+
+def test_overlap_and_duplicate_answers_counted():
+    sections = [Section(header="H", content="A switch forwards frames. A hub repeats frames.")]
+    mcqs = [
+        MCQ(header="H", question="What forwards frames?", answer="switch",
+            options=["switch", "switches port", "hub", "router"], source_sentence="A switch forwards frames."),
+        MCQ(header="H", question="What learns addresses?", answer="Switch",
+            options=["Switch", "hub", "router", "bridge"], source_sentence="A switch forwards frames."),
+    ]
+    m = compute_metrics(sections, mcqs)
+    assert m["distractor_answer_overlap_rate"] == round(1 / 6, 4)  # "switches port" contains the answer
+    assert m["duplicate_answer_count"] == 1

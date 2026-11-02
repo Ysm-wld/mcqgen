@@ -1,0 +1,302 @@
+{
+  "computer_network.txt": {
+    "title": "Computer network",
+    "domain": "networking",
+    "revid": 1382055874,
+    "revision_timestamp": "2026-10-26T08:49:38Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382055874",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Computer network\""
+  },
+  "network_switch.txt": {
+    "title": "Network switch",
+    "domain": "networking",
+    "revid": 1379912286,
+    "revision_timestamp": "2026-10-12T16:51:06Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379912286",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Network switch\""
+  },
+  "router_computing.txt": {
+    "title": "Router (computing)",
+    "domain": "networking",
+    "revid": 1382476928,
+    "revision_timestamp": "2026-10-28T22:18:24Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382476928",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Router (computing)\""
+  },
+  "ethernet_hub.txt": {
+    "title": "Ethernet hub",
+    "domain": "networking",
+    "revid": 1380277800,
+    "revision_timestamp": "2026-10-14T20:43:29Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380277800",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Ethernet hub\""
+  },
+  "network_interface_controller.txt": {
+    "title": "Network interface controller",
+    "domain": "networking",
+    "revid": 1380240142,
+    "revision_timestamp": "2026-10-14T16:38:09Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380240142",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Network interface controller\""
+  },
+  "local_area_network.txt": {
+    "title": "Local area network",
+    "domain": "networking",
+    "revid": 1383163154,
+    "revision_timestamp": "2026-11-01T08:27:25Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383163154",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Local area network\""
+  },
+  "wide_area_network.txt": {
+    "title": "Wide area network",
+    "domain": "networking",
+    "revid": 1379896000,
+    "revision_timestamp": "2026-10-12T14:41:09Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379896000",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Wide area network\""
+  },
+  "collision_domain.txt": {
+    "title": "Collision domain",
+    "domain": "networking",
+    "revid": 1221037862,
+    "revision_timestamp": "2024-04-27T13:25:17Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1221037862",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Collision domain\""
+  },
+  "broadcast_domain.txt": {
+    "title": "Broadcast domain",
+    "domain": "networking",
+    "revid": 1344549272,
+    "revision_timestamp": "2026-03-21T03:06:41Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1344549272",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Broadcast domain\""
+  },
+  "mac_address.txt": {
+    "title": "MAC address",
+    "domain": "networking",
+    "revid": 1382078877,
+    "revision_timestamp": "2026-10-26T13:30:23Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382078877",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"MAC address\""
+  },
+  "software_engineering.txt": {
+    "title": "Software engineering",
+    "domain": "software_engineering",
+    "revid": 1373242714,
+    "revision_timestamp": "2026-09-04T20:23:18Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1373242714",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Software engineering\""
+  },
+  "software_development_process.txt": {
+    "title": "Software development process",
+    "domain": "software_engineering",
+    "revid": 1360117760,
+    "revision_timestamp": "2026-06-19T10:14:33Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1360117760",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Software development process\""
+  },
+  "waterfall_model.txt": {
+    "title": "Waterfall model",
+    "domain": "software_engineering",
+    "revid": 1382198582,
+    "revision_timestamp": "2026-10-27T06:43:30Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382198582",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Waterfall model\""
+  },
+  "agile_software_development.txt": {
+    "title": "Agile software development",
+    "domain": "software_engineering",
+    "revid": 1381595536,
+    "revision_timestamp": "2026-10-23T15:37:12Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381595536",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Agile software development\""
+  },
+  "software_testing.txt": {
+    "title": "Software testing",
+    "domain": "software_engineering",
+    "revid": 1383029820,
+    "revision_timestamp": "2026-10-31T16:33:02Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383029820",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Software testing\""
+  },
+  "requirements_engineering.txt": {
+    "title": "Requirements engineering",
+    "domain": "software_engineering",
+    "revid": 1382064719,
+    "revision_timestamp": "2026-10-26T10:39:56Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382064719",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Requirements engineering\""
+  },
+  "software_maintenance.txt": {
+    "title": "Software maintenance",
+    "domain": "software_engineering",
+    "revid": 1373145097,
+    "revision_timestamp": "2026-09-04T07:26:32Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1373145097",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Software maintenance\""
+  },
+  "version_control.txt": {
+    "title": "Version control",
+    "domain": "software_engineering",
+    "revid": 1381402347,
+    "revision_timestamp": "2026-10-22T06:03:06Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381402347",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Version control\""
+  },
+  "unit_testing.txt": {
+    "title": "Unit testing",
+    "domain": "software_engineering",
+    "revid": 1376991774,
+    "revision_timestamp": "2026-09-27T08:36:01Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1376991774",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Unit testing\""
+  },
+  "software_design_pattern.txt": {
+    "title": "Software design pattern",
+    "domain": "software_engineering",
+    "revid": 1374508132,
+    "revision_timestamp": "2026-09-12T14:12:37Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1374508132",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Software design pattern\""
+  },
+  "cell_biology.txt": {
+    "title": "Cell (biology)",
+    "domain": "biology",
+    "revid": 1382355398,
+    "revision_timestamp": "2026-10-28T07:25:22Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382355398",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Cell (biology)\""
+  },
+  "photosynthesis.txt": {
+    "title": "Photosynthesis",
+    "domain": "biology",
+    "revid": 1383248806,
+    "revision_timestamp": "2026-11-01T19:09:13Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383248806",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Photosynthesis\""
+  },
+  "dna.txt": {
+    "title": "DNA",
+    "domain": "biology",
+    "revid": 1379332306,
+    "revision_timestamp": "2026-10-09T08:37:08Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379332306",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"DNA\""
+  },
+  "mitochondrion.txt": {
+    "title": "Mitochondria",
+    "domain": "biology",
+    "revid": 1380451286,
+    "revision_timestamp": "2026-10-15T19:54:44Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380451286",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Mitochondria\""
+  },
+  "enzyme.txt": {
+    "title": "Enzyme",
+    "domain": "biology",
+    "revid": 1376216228,
+    "revision_timestamp": "2026-09-22T20:26:39Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1376216228",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Enzyme\""
+  },
+  "cell_membrane.txt": {
+    "title": "Cell membrane",
+    "domain": "biology",
+    "revid": 1380783632,
+    "revision_timestamp": "2026-10-17T21:30:35Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380783632",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Cell membrane\""
+  },
+  "protein_biosynthesis.txt": {
+    "title": "Protein biosynthesis",
+    "domain": "biology",
+    "revid": 1380210945,
+    "revision_timestamp": "2026-10-14T12:34:37Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380210945",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Protein biosynthesis\""
+  },
+  "mitosis.txt": {
+    "title": "Mitosis",
+    "domain": "biology",
+    "revid": 1382092385,
+    "revision_timestamp": "2026-10-26T15:25:12Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382092385",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Mitosis\""
+  },
+  "natural_selection.txt": {
+    "title": "Natural selection",
+    "domain": "biology",
+    "revid": 1381515893,
+    "revision_timestamp": "2026-10-23T01:28:23Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381515893",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Natural selection\""
+  },
+  "immune_system.txt": {
+    "title": "Immune system",
+    "domain": "biology",
+    "revid": 1378735926,
+    "revision_timestamp": "2026-10-05T23:42:40Z",
+    "retrieved": "2026-11-02",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1378735926",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Wikipedia contributors, \"Immune system\""
+  }
+}
