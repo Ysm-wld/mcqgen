@@ -79,3 +79,12 @@ def wordnet():
     from nltk.corpus import wordnet as wn
 
     return wn
+
+
+def release_all() -> None:
+    """Drop every cached model, e.g. before loading a local LLM that needs the RAM."""
+    import gc
+
+    for loader in (spacy_nlp, embedder, keybert, ner_pipeline, qg_pipeline):
+        loader.cache_clear()
+    gc.collect()

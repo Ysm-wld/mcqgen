@@ -114,6 +114,9 @@ def compute_metrics(
         "answer_leak_rate": _rate(sum(q.answer.lower() in q.question.lower() for q in mcqs), n),
         "answer_verbatim_in_source_rate": _rate(sum(q.answer in q.source_sentence for q in mcqs), n),
         "cloze_rate": _rate(sum(BLANK in q.question for q in mcqs), n),
+        # Test-wise cue: the key is strictly the longest option (chance level is ~0.25).
+        "key_longest_rate": _rate(sum(len(q.answer) > max((len(o) for o in q.options if o != q.answer),
+                                                           default=0) for q in mcqs), n),
         "mean_question_words": round(sum(len(q.question.split()) for q in mcqs) / n, 2) if n else None,
     }
 

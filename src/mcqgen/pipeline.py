@@ -39,7 +39,18 @@ class PipelineResult:
     ingest_info: dict = field(default_factory=dict)
 
 
-def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
+@dataclass
+class Prepared:
+    """Output of stages 1-2 (ingestion and enrichment)."""
+
+    sections: list[Section]
+    enriched: list[EnrichedSentence]
+    n_total: int
+    info: dict
+    timings: dict[str, float]
+
+
+def prepare(path: str | Path, cfg: PipelineConfig) -> Prepared:
     path = Path(path)
     timings: dict[str, float] = {}
 
@@ -66,10 +77,34 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
              path.name, n_total, len(enriched), cfg.relevance_threshold,
              extra={"doc": path.name, "stage": "enrich", "n_sentences": n_total,
                     "n_kept": len(enriched), "seconds": round(timings["enrich"], 3)})
+    return Prepared(sections, enriched, n_total, info, timings)
+
+
+def prepare_isolated(path: str | Path, cfg: PipelineConfig) -> Prepared:
+    """`prepare` in a child process that exits before the LLM phase. The encoders and
+    PyTorch keep ~1.7 GB committed even after release; on a machine with ~4 GB free that
+    is the difference between a local 4B model running or crashing (M2 smoke test)."""
+    import concurrent.futures
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=1) as pool:
+        return pool.submit(prepare, str(path), cfg).result()
+
+
+def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
+    path = Path(path)
+    llm = cfg.generator == "llm"
+    prep = prepare_isolated(path, cfg) if llm and cfg.llm_isolate_encoders else prepare(path, cfg)
+    sections, enriched, n_total, info, timings = (prep.sections, prep.enriched, prep.n_total,
+                                                  prep.info, prep.timings)
 
     t = time.perf_counter()
-    pool = document_terms(sections, cfg) if cfg.distractor_source == "document" else None
-    generation = generate_mcqs(enriched, cfg, pool)
+    if cfg.generator == "llm":
+        from .llm_generate import generate_llm
+
+        generation = generate_llm(enriched, sections, cfg)
+    else:
+        pool = document_terms(sections, cfg) if cfg.distractor_source == "document" else None
+        generation = generate_mcqs(enriched, cfg, pool)
     timings["generate"] = time.perf_counter() - t
     log.info("%s: %d MCQs, %d rejected", path.name, len(generation.mcqs), len(generation.rejections),
              extra={"doc": path.name, "stage": "generate", "n_mcqs": len(generation.mcqs),
@@ -81,7 +116,7 @@ def run(path: str | Path, cfg: PipelineConfig) -> PipelineResult:
 
 def _dump(items: list[BaseModel], path: Path) -> None:
     path.write_text(
-        json.dumps([i.model_dump() for i in items], indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps([i.model_dump(exclude_none=True) for i in items], indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
 

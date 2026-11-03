@@ -78,7 +78,7 @@ def aggregate(per_doc: dict[str, dict]) -> dict:
     agg["yield_rate"] = round(built / (built + agg["n_rejected"]), 4) if built + agg["n_rejected"] else None
     # Rates weighted by how many MCQs each document contributed (micro-average).
     for key in ["option_validity_rate", "distractor_duplicate_rate", "distractor_answer_overlap_rate",
-                "answer_leak_rate", "answer_verbatim_in_source_rate", "cloze_rate"]:
+                "answer_leak_rate", "answer_verbatim_in_source_rate", "cloze_rate", "key_longest_rate"]:
         vals = [(d[key], d["n_mcqs"]) for d in docs if d.get(key) is not None]
         agg[key] = round(sum(v * w for v, w in vals) / sum(w for _, w in vals), 4) if vals and sum(w for _, w in vals) else None
     # Coverage is a per-document property, so it is macro-averaged.
@@ -112,6 +112,8 @@ def evaluate(docs: list[Path], cfg: PipelineConfig, label: str, runs_dir: Path) 
             result.n_sentences_total, result.generation.unexamined, result.generation.unselected,
         )
         m["seconds"] = {k: round(v, 2) for k, v in result.timings_s.items()}
+        if result.generation.stats:
+            m["generation_stats"] = result.generation.stats
         if result.ingest_info.get("warnings"):
             m["ingest_warnings"] = result.ingest_info["warnings"]
         per_doc[doc.name] = m

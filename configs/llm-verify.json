@@ -1,0 +1,14 @@
+{
+  "ingestion": "robust",
+  "relevance_method": "centroid",
+  "relevance_keep_fraction": 0.6,
+  "answer_candidates": "noun_chunks",
+  "use_ner": false,
+  "answer_policy": "first_verbatim",
+  "highlight_all_occurrences": false,
+  "leak_repair_ignore_case": true,
+  "selection": "ranked_coverage",
+  "distractor_source": "document",
+  "candidate_multiplier": 1.5,
+  "generator": "llm"
+}

@@ -23,6 +23,22 @@ class ModelSpec(BaseModel):
     revision: str | None = None
 
 
+class LLMSpec(BaseModel):
+    """A GGUF model served by llama.cpp's llama-server (paths relative to models_dir())."""
+
+    model_config = ConfigDict(frozen=True)
+
+    gguf: str
+    sha256: str | None = None
+    # Lean defaults so a 4B model fits in ~4 GB of free RAM: one request slot, a context
+    # sized for one passage plus one item, small batch buffers.
+    context: int = 2048
+    parallel: int = 1
+    batch: int = 256
+    # Vulkan offload to the integrated GPU (M0: faster prompt processing); 0 = CPU only.
+    gpu_layers: int = 99
+
+
 class PipelineConfig(BaseModel):
     # --- models --------------------------------------------------------------
     spacy_model: str = "en_core_web_sm"
@@ -37,6 +53,19 @@ class PipelineConfig(BaseModel):
     qg: ModelSpec = ModelSpec(
         name="valhalla/t5-small-qg-hl",
         revision="9fdee3255929ba5f0b9d45e76e1e0184f664a368",
+    )
+
+    # Local LLMs (generator="llm"), chosen in M0 (results/m0_feasibility/README.md).
+    llama_server: str = "bin/llama-b12032-vulkan/llama-server.exe"
+    # Used when the Vulkan build cannot allocate pinned host memory (RAM pressure).
+    llama_server_cpu: str = "bin/llama-b12032-cpu/llama-server.exe"
+    llm_generator: LLMSpec = LLMSpec(
+        gguf="gguf/Qwen3.5-4B-Q4_K_M.gguf",
+        sha256="00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    )
+    llm_checker: LLMSpec = LLMSpec(
+        gguf="gguf/gemma-4-E2B-it-Q4_K_M.gguf",
+        sha256="740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
     )
 
     # --- stage 1: ingestion ----------------------------------------------------
@@ -85,12 +114,23 @@ class PipelineConfig(BaseModel):
     selection: Literal["document_order", "ranked_coverage"] = "document_order"
     # ranked_coverage only: build items for at most multiplier x mcq_target shortlisted
     # sentences (most relevant, sections in turn). None builds every kept sentence.
-    candidate_multiplier: int | None = None
+    candidate_multiplier: float | None = None
     # "sentence": most similar words of the answer's own sentence + WordNet (2025).
     # "document": noun phrases from the whole document, no overlap with the answer,
     # similarity inside a plausibility band.
     distractor_source: Literal["sentence", "document"] = "sentence"
     distractor_similarity_band: tuple[float, float] = (0.25, 0.85)
+
+    # --- stage 3 alternative: LLM generation with verification (llm_generate.py) ----
+    # "t5": the classical pipeline above. "llm": generator + checker models (M2).
+    generator: Literal["t5", "llm"] = "t5"
+    llm_passage_window: int = 2      # sentences either side of the focus sentence
+    llm_passage_chars: int = 1200
+    llm_max_tokens: int = 400
+    llm_checker_enabled: bool = True
+    llm_repair: bool = True
+    # Run ingestion and the encoders in a child process that exits before the LLM loads.
+    llm_isolate_encoders: bool = True
 
     # --- reproducibility --------------------------------------------------------
     seed: int = 13

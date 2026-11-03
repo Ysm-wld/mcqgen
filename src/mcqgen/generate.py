@@ -280,7 +280,7 @@ def generate_mcqs(sentences: list[EnrichedSentence], cfg: PipelineConfig,
         return GenerationResult(mcqs=mcqs, rejections=rejections)
 
     if cfg.candidate_multiplier:
-        sentences = shortlist(sentences, cfg.candidate_multiplier * cfg.mcq_target)
+        sentences = shortlist(sentences, round(cfg.candidate_multiplier * cfg.mcq_target))
     built: list[tuple[EnrichedSentence, MCQ]] = []
     for entry in sentences:
         item = build_item(entry, cfg, rng, pool)

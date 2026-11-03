@@ -34,6 +34,9 @@ class MCQ(BaseModel):
     options: list[str]
     answer: str
     source_sentence: str
+    # generator="llm" only (absent from T5 items and legacy files).
+    rationale: str | None = None
+    verification: dict | None = None
 
 
 class Rejection(BaseModel):
@@ -53,3 +56,5 @@ class GenerationResult(BaseModel):
     unexamined: int = 0
     # Valid items built but not chosen (selection="ranked_coverage" builds every candidate).
     unselected: int = 0
+    # Generator-specific counters (generator="llm": candidates, repairs, key positions, swaps).
+    stats: dict = Field(default_factory=dict)

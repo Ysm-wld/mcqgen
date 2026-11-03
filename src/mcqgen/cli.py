@@ -47,9 +47,9 @@ def _setup(verbose: bool, log_json: bool = False) -> None:
                          else logging.Formatter("%(levelname)s %(name)s: %(message)s"))
     logging.basicConfig(level=logging.INFO if verbose else logging.WARNING, handlers=[handler])
     if not verbose:
-        from transformers.utils import logging as hf_logging
-
-        hf_logging.set_verbosity_error()
+        # An env var instead of importing transformers here: with generator="llm" the main
+        # process must not load PyTorch (see pipeline.prepare_isolated).
+        os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 
 
 @app.command()
