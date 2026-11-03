@@ -1,0 +1,107 @@
+[
+  {
+    "id": "7c244e88e6",
+    "doc": "broadcast_domain",
+    "header": "Document",
+    "question": "What type of repeater is a member of the same broadcast domain?",
+    "options": [
+      "Ethernet",
+      "computer",
+      "connected",
+      "switch"
+    ],
+    "answer": "Ethernet",
+    "source_sentence": "In terms of current popular technologies, any computer connected to the same Ethernet repeater or switch is a member of the same broadcast domain.",
+    "origin": "accepted"
+  },
+  {
+    "id": "35bbaa18fd",
+    "doc": "ethernet_hub",
+    "header": "Dual-speed hub",
+    "question": "What are these devices considered?",
+    "options": [
+      "hubs",
+      "hosts",
+      "speed",
+      "networks"
+    ],
+    "answer": "hubs",
+    "source_sentence": "These devices are considered hubs because the traffic between devices connected at the same speed is not switched.",
+    "origin": "accepted"
+  },
+  {
+    "id": "9a0f648edc",
+    "doc": "enzyme",
+    "header": "Quantity",
+    "question": "What can change the rate of enzyme levels?",
+    "options": [
+      "enzyme malfunctions",
+      "Enzyme denaturation",
+      "enzyme degradation",
+      "Enzyme production"
+    ],
+    "answer": "enzyme degradation",
+    "source_sentence": "Enzyme levels can also be regulated by changing the rate of enzyme degradation.",
+    "origin": "accepted"
+  },
+  {
+    "id": "c93d0b1cda",
+    "doc": "mac_address",
+    "header": "Bit-reversed notation",
+    "question": "What is written in transmission order with least significant bit of each byte transmitted first?",
+    "options": [
+      "standard notation",
+      "ITU-T G.hn standard",
+      "identifier format",
+      "conventions"
+    ],
+    "answer": "standard notation",
+    "source_sentence": "The standard notation, also called canonical format, for MAC addresses is written in transmission order with the least significant bit of each byte transmitted first, and is used in the output of the ifconfig, ip address, and ipconfig commands, for example.",
+    "origin": "accepted"
+  },
+  {
+    "id": "f9c96cd120",
+    "doc": "software_testing",
+    "header": "Sample process",
+    "question": "What do testers execute the software based on?",
+    "options": [
+      "test procedures",
+      "Software testing",
+      "test suite",
+      "test documents"
+    ],
+    "answer": "test documents",
+    "source_sentence": "Test execution: testers execute the software based on the plans and test documents then report any errors found to the development team.",
+    "origin": "accepted"
+  },
+  {
+    "id": "0596e0c14f",
+    "doc": "wide_area_network",
+    "header": "Private networks",
+    "question": "How can two branch offices communicate via the public Internet?",
+    "options": [
+      "computer network",
+      "different networks",
+      "public networks",
+      "private networks"
+    ],
+    "answer": "private networks",
+    "source_sentence": "Since two private networks, e.g., two branch offices, cannot directly communicate via the public Internet, the two networks must be bridged across the Internet via a virtual private network (VPN) or other form of IP tunnel that encapsulates packets, including their headers containing the private addresses, for transmission across the public network.",
+    "origin": "accepted"
+  },
+  {
+    "id": "528103df4a",
+    "doc": "local_area_network",
+    "header": "Wireless LAN",
+    "question": "What topologies have been used at the data link layer and physical layer?",
+    "options": [
+      "LAN",
+      "bus",
+      "layer",
+      "ring"
+    ],
+    "answer": "LAN",
+    "source_sentence": "At the data link layer and physical layer, a wide variety of LAN topologies have been used, including ring, bus, mesh and star.",
+    "origin": "accepted"
+  }
+]

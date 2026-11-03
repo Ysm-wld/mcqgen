@@ -56,9 +56,30 @@ The first full `classic-fixed` run on the open corpus took **6,810 s (13× the b
 
 Reading the outputs, `classic-fixed` questions are clearly better structured (no fragment distractors, wider spread, plausible same-type confusers such as "collision domain" for "broadcast domain"), but T5-small still produces vague or ungrammatical questions, near-synonym distractors ("aspects", "characteristics" for "attributes"; "enzyme activity" for "enzymatic activity") and occasionally a **wrong key** (a question about "software" keyed to "software engineering"). None of the M1 metrics can see these. They are what the M2 verifier (answerability, single correct answer) and the LLM generator must address, measured by human ratings.
 
-## Human rating (EV-1 / EV-2): waiting for labels
+## Human rating (EV-1 / EV-2): interim, 20 of 60 items rated
 
-`data/labels/batch_m1.json`: 60 items, 30 from each open-corpus run, shuffled and blind. Rate them with `tools/label/label.html` (rubric: [`docs/GOLD_SET_GUIDE.md`](../../docs/GOLD_SET_GUIDE.md)), then `tools/label/score_labels.py` un-blinds the ratings and reports acceptable / answerable / key-correct rates per system with 95 % CIs. Accepted and corrected items become the first gold items.
+One rater (the author), blind, 10 items from each system (2026-11-03). Rates with 95 % bootstrap CIs; p-values are two-sided Fisher exact tests.
+
+| | Baseline | `classic-fixed` | p |
+|---|---|---|---|
+| Acceptable as is | 0.20 [0.00–0.50] | **0.50** [0.20–0.80] | 0.35 |
+| Exactly one defensible answer | 0.40 [0.10–0.70] | **0.80** [0.50–1.00] | 0.17 |
+| Clarity = 3 | 0.60 [0.30–0.90] | 0.80 [0.50–1.00] | |
+| Answerable from the source | 1.00 | 0.90 | |
+| Key correct | 1.00 | 0.90 | |
+| Distractors = 3 (all plausible) | 0.20 | 0.20 | |
+
+Distractor scores were distributed identically for both systems (1: 3 items, 2: 5, 3: 2).
+
+Reading it:
+
+* The direction favours `classic-fixed` on acceptability and single-answer items, but **with n = 10 per system nothing is statistically significant yet**. The remaining 40 items are needed before drawing conclusions.
+* **Distractors did not improve in human eyes**, although the automatic overlap rate fell from 42 % to 0 %. Removing answer fragments is necessary but not sufficient: the replacements are often still implausible or near-synonyms. The overlap metric alone overstates distractor quality, and the M2 generator and verifier must be judged on human distractor ratings.
+* `classic-fixed` produced the only answer-key error and the only unanswerable item seen so far (1 each); the M2 answerability check targets exactly this.
+
+7 items were accepted or corrected so far (`data/labels/labels_m1_gold.json`).
+
+Batch: `data/labels/batch_m1.json`: 60 items, 30 from each open-corpus run, shuffled and blind. Rate them with `tools/label/label.html` (rubric: [`docs/GOLD_SET_GUIDE.md`](../../docs/GOLD_SET_GUIDE.md)), then `tools/label/score_labels.py` un-blinds the ratings and reports acceptable / answerable / key-correct rates per system with 95 % CIs. Accepted and corrected items become the first gold items.
 
 ## M1 exit criteria
 
