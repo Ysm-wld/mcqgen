@@ -1,6 +1,6 @@
 # mcqgen: lecture-to-quiz MCQ generation with a measurable evaluation harness
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/Ysm-wld/mcqgen/actions/workflows/ci.yml/badge.svg)](https://github.com/Ysm-wld/mcqgen/actions/workflows/ci.yml)
 ![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%E2%80%933.12-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -68,7 +68,7 @@ All models are pretrained and used for inference only; nothing is fine-tuned. De
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12.
 
 ```bash
-git clone https://github.com/GITHUB_USER/mcqgen && cd mcqgen
+git clone https://github.com/Ysm-wld/mcqgen && cd mcqgen
 uv sync                    # locked environment from uv.lock (CPU-only PyTorch)
 uv sync --extra ocr        # optional: OCR for scanned PDFs
 ```
@@ -148,7 +148,20 @@ experiments/    the 2025 team's dated development notebooks
 
 ## M2 status
 
-M2_STATUS_PLACEHOLDER
+The LLM generator and verifier are implemented and unit-tested with a scripted fake `llama-server`. They have been run end to end on **one** article only, so the numbers below are a smoke test, not an evaluation.
+
+Two real runs on "Collision domain" (i7-1255U, 16 GB single-channel RAM) found and then confirmed fixes for four defects: rationales citing option letters or numbers that pointed at the wrong option after shuffling, rationales and answer options cut off mid-word by schema length caps, and out-of-memory HTTP 500s from `llama-server` (now retried once; the retry recovered in the first run).
+
+| Run 2 (after fixes) | Value |
+|---|---|
+| Candidates → passed local checks + checker → selected | 10 → 9 → 7 |
+| Repair attempts / recovered | 2 / 1 |
+| Rejected | 1 (checker picked a different option than the generator's key) |
+| Truncated fields, wrong letter references | 0 / 0 |
+| Distractor–answer overlap, answer leakage, duplicate answers | 0 / 0 / 0 |
+| Generation time | 454 s for 10 candidates (~45 s each; model load and swaps included) |
+
+The checker is not sufficient on its own. In this run it passed an item whose distractor "Devices must stop sending and resend their data later" is arguably also correct for "how are collisions handled…?" (key: "Packets are discarded and re-sent one at a time."). Measuring how often that happens needs the human rating, which is the next M2 step.
 
 ## Limitations
 
