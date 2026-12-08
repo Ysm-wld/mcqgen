@@ -123,11 +123,21 @@ class LlamaServer:
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/v1/chat/completions",
                                      data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
         t0 = time.perf_counter()
-        try:
-            with urllib.request.urlopen(req, timeout=timeout_s) as r:
-                resp = json.loads(r.read())
-        except (urllib.error.URLError, OSError) as e:  # includes timeouts and resets
-            raise ServingError(f"llama-server request failed: {e}") from e
+        for attempt in (1, 2):
+            try:
+                with urllib.request.urlopen(req, timeout=timeout_s) as r:
+                    resp = json.loads(r.read())
+                break
+            except urllib.error.HTTPError as e:
+                # A 5xx here was "bad allocation" in the M2 smoke run: a transient
+                # out-of-memory on a RAM-starved machine. Retry once after a pause.
+                if e.code >= 500 and attempt == 1:
+                    log.warning("llama-server returned %d; retrying once", e.code)
+                    time.sleep(2)
+                    continue
+                raise ServingError(f"llama-server request failed: {e}") from e
+            except (urllib.error.URLError, OSError) as e:  # includes timeouts and resets
+                raise ServingError(f"llama-server request failed: {e}") from e
         choice = resp["choices"][0]
         usage = resp.get("usage", {})
         return ChatResult(choice["message"].get("content") or "", usage.get("prompt_tokens", 0),
