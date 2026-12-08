@@ -192,4 +192,4 @@ experiments/    the 2025 team's development notebooks
 
 ## License
 
-Code: [MIT](LICENSE). `data/open/wikipedia/`: CC BY-SA 4.0 (see `manifest.json`).
+Code: [MIT](LICENSE). `data/open/wikipedia/`: [CC BY-SA 4.0](data/open/wikipedia/LICENSE.md), attribution in `manifest.json`.

@@ -20,7 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The texts in data/open/wikipedia/ are not covered by this license. They are
-by Wikipedia contributors and licensed CC BY-SA 4.0; see
-data/open/wikipedia/manifest.json for titles, revisions and attribution.
