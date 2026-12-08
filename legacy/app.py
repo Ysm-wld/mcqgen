@@ -5,6 +5,24 @@ import winsound  # Windows only
 from pydub import AudioSegment
 from pydub.playback import play
 
+
+def play_sound(name, quieter_db=0):
+    """Play a WAV next to this script if it exists.
+
+    Added in 2026: the original correct/wrong/retry WAVs are not distributed (their
+    licence is unknown), so without this guard the first wrong answer crashed the app.
+    Drop your own WAVs with those names here to get sound back.
+    """
+    if not os.path.exists(name):
+        return
+    if not quieter_db:
+        winsound.PlaySound(name, winsound.SND_FILENAME)
+        return
+    temp_path = "temp_wrong.wav"
+    (AudioSegment.from_wav(name) - quieter_db).export(temp_path, format="wav")
+    winsound.PlaySound(temp_path, winsound.SND_FILENAME)
+    os.remove(temp_path)  # cleanup
+
 # Load questions
 with open('final_mcqs.json', 'r') as f:
     questions = json.load(f)
@@ -91,16 +109,10 @@ class QuizApp:
         if selected.lower() == correct.lower():
             self.score += 1
             self.feedback_label.config(text="✅ Correct!", fg="#80cbc4")
-            winsound.PlaySound("correct.wav", winsound.SND_FILENAME)
+            play_sound("correct.wav")
         else:
             self.feedback_label.config(text=f"❌ Wrong! Correct answer: {correct}", fg="#ff8a65")
-            # Load and reduce volume
-            sound = AudioSegment.from_wav("wrong.wav")
-            quieter_sound = sound - 20
-            temp_path = "temp_wrong.wav"
-            quieter_sound.export(temp_path, format="wav")
-            winsound.PlaySound(temp_path, winsound.SND_FILENAME)
-            os.remove(temp_path)  # cleanup
+            play_sound("wrong.wav", quieter_db=20)  # reduced volume, as in 2025
 
 
 
@@ -122,7 +134,7 @@ class QuizApp:
             bg="#3e2723", fg="#fbe9e7", wraplength=700, justify="center"
         ).pack(pady=60)
         if self.score < (len(questions) / 2):
-            winsound.PlaySound("retry.wav", winsound.SND_FILENAME)
+            play_sound("retry.wav")
             pass
 
 # Run the App

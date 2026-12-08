@@ -1,8 +1,10 @@
 """Stage 1: text extraction, cleaning and section structuring.
 
 Rule-based and deterministic. Ported verbatim from the notebook's Stage 1; the header
-heuristic's known misfires (see docs/PROJECT_AUDIT_AND_TECHNICAL_REPORT.md §5.2) are
-intentionally preserved as part of the baseline.
+heuristic's known misfires (wrapped sentence continuations such as "of software" taken as
+headers, some real titles merged into the body) are intentionally preserved as part of the
+baseline. The robust ingestion
+path (`ingest.py`, `ingestion="robust"`) uses layout-based headers instead.
 """
 
 from __future__ import annotations

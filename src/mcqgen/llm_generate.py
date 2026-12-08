@@ -41,6 +41,10 @@ REJECT_OVERLAP = "distractor_overlaps_answer"
 REJECT_LEAK = "answer_leaks_into_question"
 REJECT_CHECKER = "checker_disagrees"
 REJECT_SERVING = "model_server_error"
+REJECT_TRUNCATED = "field_truncated"
+
+OPTION_MAX_CHARS = 120
+STEM_MAX_CHARS = 250
 
 SYSTEM_PROMPT = (
     "You write one multiple-choice question for a student, using only the passage. Rules:\n"
@@ -49,6 +53,7 @@ SYSTEM_PROMPT = (
     "- Exactly one option is correct. The three wrong options must be plausible to a student "
     "who has not studied: same kind of thing as the answer and similar length. They must "
     "not be parts of the answer, synonyms of it, or 'all/none of the above'.\n"
+    "- Keep each option under 15 words.\n"
     "- Do not put the answer's words in the question.\n"
     "- evidence_quote: copy, word for word, the sentence of the passage that proves the answer.\n"
     "- rationale: at most two short sentences. Refer to options by their wording, never by "
@@ -58,9 +63,10 @@ SYSTEM_PROMPT = (
 
 
 class GeneratedItem(BaseModel):
-    stem: str = Field(min_length=10, max_length=250)
+    stem: str = Field(min_length=10, max_length=STEM_MAX_CHARS)
     options: list[str] = Field(min_length=4, max_length=4,
-                               json_schema_extra={"items": {"type": "string", "maxLength": 120}})
+                               json_schema_extra={"items": {"type": "string",
+                                                            "maxLength": OPTION_MAX_CHARS}})
     answer_index: int = Field(ge=0, le=3)
     rationale: str = Field(min_length=10, max_length=300)
     evidence_quote: str = Field(min_length=10, max_length=300)
@@ -111,22 +117,24 @@ def passage_for(entry: EnrichedSentence, sections: list[Section], window: int, m
 
 # --- post-processing -----------------------------------------------------------------------
 
-_LETTER_REF = re.compile(r"(\b(?i:options?)\s+|\()([ABCD])\b(\))?")
+_LETTER_REF = re.compile(r"(\b(?i:options?)\s+|\()([ABCD1-4])\b(\))?")
 _SENT_END = re.compile(r"[.!?][\"')\]]?(?=\s|$)")
 
 
 def remap_option_letters(text: str, order: list[int]) -> str:
-    """Rewrite "Option B" / "(B)" references after shuffling.
+    """Rewrite "Option B" / "(B)" / "Option 2" references after shuffling.
 
-    `order[new_pos] = old_pos`. The generator is told not to use letters, but small models
-    sometimes do; without this the rationale would point at the wrong option.
+    `order[new_pos] = old_pos`. The generator is told not to use letters or positions, but
+    small models sometimes do; without this the rationale would point at the wrong option.
+    Numbers are read as 1-based positions and rewritten as the letter the reader sees.
     """
     new_of_old = {old: new for new, old in enumerate(order)}
 
     def sub(m: re.Match) -> str:
         if m.group(1) == "(" and not m.group(3):
             return m.group(0)  # "(A" without a closing bracket: not an option reference
-        old = "ABCD".index(m.group(2))
+        ref = m.group(2)
+        old = int(ref) - 1 if ref.isdigit() else "ABCD".index(ref)
         return f"{m.group(1)}{'ABCD'[new_of_old[old]]}{m.group(3) or ''}"
 
     return _LETTER_REF.sub(sub, text)
@@ -149,6 +157,10 @@ def complete_sentences(text: str) -> str:
 
 def local_failures(item: GeneratedItem, passage: str) -> list[str]:
     failures = []
+    # Grammar-constrained decoding stops a string at its maxLength mid-word, so a field at
+    # the cap is almost certainly cut off (seen in a smoke run: "...collision at the recei").
+    if len(item.stem) >= STEM_MAX_CHARS or any(len(o) >= OPTION_MAX_CHARS for o in item.options):
+        failures.append(REJECT_TRUNCATED)
     quote = _norm(item.evidence_quote).strip(" .\"'")
     if not quote or quote not in _norm(passage):
         failures.append(REJECT_EVIDENCE)
@@ -169,6 +181,8 @@ FEEDBACK = {
     REJECT_DUP_OPTIONS: "two options say the same thing",
     REJECT_OVERLAP: "a wrong option is part of, or contains, the correct answer",
     REJECT_LEAK: "the question contains the answer",
+    REJECT_TRUNCATED: "an option or the question was too long and got cut off; keep each option "
+                      "under 15 words",
     REJECT_CHECKER: "an independent reader picked a different option, so the question is "
                     "ambiguous or the marked answer is wrong",
 }

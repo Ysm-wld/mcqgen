@@ -1,110 +1,173 @@
-# mcqgen: Lecture-to-Quiz MCQ Generation
+# mcqgen: lecture-to-quiz MCQ generation with a measurable evaluation harness
 
-Turns lecture material (`.pdf`, `.docx`, `.txt`) into multiple-choice questions with a three-stage NLP pipeline, and measures the result with a reproducible evaluation harness.
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%E2%80%933.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-> **Status:** milestone M1 of the [transformation roadmap](docs/PROJECT_TRANSFORMATION_ROADMAP.md) (quality fixes, robust ingestion, open corpus, rating kit). M0 hardware budget: [`results/m0_feasibility/`](results/m0_feasibility/).
-> The 2025 team course project's notebook has been ported into a tested package that reproduces the 2025 run's sentence selection and all of its questions and answers (distractor choice was non-deterministic in 2025 and is now seeded). That pipeline is the measured baseline for every later change.
-> Phase 1 reports: [`docs/ENVIRONMENT_AND_PROJECT_STATE.md`](docs/ENVIRONMENT_AND_PROJECT_STATE.md) · hardware budget: [`results/m0_feasibility/`](results/m0_feasibility/)
+`mcqgen` turns lecture material (PDF, DOCX, TXT) into multiple-choice questions, entirely on a laptop CPU, and **measures** what it produces: every run writes a self-describing folder with its config, resolved model versions, per-document metrics and the reason every rejected sentence was rejected.
 
-## Pipeline
+It started as a 2025 university NLP course project (a notebook and a quiz app). In 2026 I rebuilt it as a tested Python package, kept the 2025 pipeline as a frozen, reproducible baseline, and improved it in measured steps: ablations, a 30-article open evaluation corpus, a hostile-input fuzz corpus, blind human rating with confidence intervals, and a hardware budget for running local LLMs on 16 GB of single-channel RAM.
 
-| Stage | What it does | Models |
+## Problem
+
+Writing good MCQs from lecture notes is slow, and automatic generators are hard to trust: they ask about the first page only, leak the answer into the question, offer distractors that are fragments of the answer, or key the wrong option. This project treats those as **measurable defects** and fixes them one at a time against a fixed baseline, instead of swapping in a bigger model and hoping.
+
+## Results (M1, 30 unseen Wikipedia articles)
+
+| Metric | 2025 baseline | M1 `classic-fixed` |
 |---|---|---|
-| 1. Extract (`extract.py`) | Text extraction, cleaning, heuristic section headers | PyMuPDF, python-docx |
-| 2. Enrich (`enrich.py`) | Sentence split, answer candidates, relevance filter | spaCy `en_core_web_sm`, KeyBERT, `dslim/bert-base-NER`, `all-MiniLM-L6-v2` |
-| 3. Generate (`generate.py`) | Answer-aware question generation, distractors | `valhalla/t5-small-qg-hl`, MiniLM, WordNet |
+| Yield (valid items / sentences examined) | 0.29 | **1.00** |
+| Section coverage, attainable | 0.51 | **1.00** |
+| Mean source position (0 = start, 1 = end) | 0.19 | **0.44** |
+| Wrong options overlapping the answer | 42 % | **0 %** |
+| Duplicate answers within a document | 29 | **0** |
+| Runtime, 30 documents, CPU | 521 s | 685 s |
 
-All models are pretrained, used for inference only, and pinned to Hub commits in [`config.py`](src/mcqgen/config.py).
+Same models as the baseline; only how they are used changed. A first version of the fixes took 6,810 s; a candidate shortlist and a per-document embedding cache brought it to 685 s with identical metrics.
 
-## Quickstart
+- **Robustness:** 115 hostile or unusual files (empty, corrupt, encrypted, image-only, wrong extension, 350 pages, 51 MB, …): **115/115 handled, 0 unhandled exceptions**, each failure a typed error with an actionable message.
+- **Human rating (interim):** one blind rater, 10 items per system. Acceptable 0.20 → 0.50, single defensible answer 0.40 → 0.80, but **not statistically significant** (Fisher exact p = 0.35 / 0.17), and distractor quality did **not** improve in human eyes even though the automatic overlap metric fell to 0 %. That gap is the motivation for M2.
 
-Requires [uv](https://docs.astral.sh/uv/). The first run downloads ~0.7 GB of models into `models/` inside the project (not `~/.cache`; override with `MCQGEN_MODELS_DIR`, and an explicit `HF_HOME` always wins).
+Full tables, per-fix ablation and caveats: [`results/m1_quality/`](results/m1_quality/README.md). Fuzz results: [`results/m1_robustness/`](results/m1_robustness/).
 
-```bash
-uv sync                                                  # locked environment (uv.lock)
-uv run mcqgen run path/to/lecture.pdf                    # → outputs/<name>/*.json
-uv run mcqgen eval docs/*.pdf --label my-exp             # → runs/<timestamp>_my-exp/
-uv run mcqgen run lecture.pdf -v --log-json              # one JSON log object per line
-uv run mcqgen score legacy                               # metrics for any saved artifact folder
-uv run pytest                                            # fast tests (~5 s, no model downloads)
-uv run pytest -m slow                                    # reproduction test vs the 2025 run (local only)
+### What the output looks like
+
+Two unedited items from the M1 run on the Wikipedia article "Collision domain": a good one, and a typical weakness of the T5-small generator (vague stem, mixed-type distractors).
+
+| | Question | Options (key in bold) |
+|---|---|---|
+| Good | What domains are found in other shared medium networks? | collision avoidance · **Collision domains** · collision detection · late collision |
+| Weak | What is shared among all devices on the collision domain? | **total network** · network efficiency · network segment · Modern wired networks |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[PDF / DOCX / TXT] --> B["1. Ingest & extract<br/>type sniffing, typed errors,<br/>layout headers, OCR fallback"]
+    B --> C["2. Enrich<br/>spaCy sentences, KeyBERT,<br/>BERT-NER, MiniLM relevance"]
+    C --> D{generator}
+    D -->|classic| E["3a. T5-small answer-aware QG<br/>document-wide distractors<br/>(MiniLM + WordNet)"]
+    D -->|llm, experimental| F["3b. Qwen3.5-4B writes item<br/>→ local checks<br/>→ Gemma 4 E2B answers it<br/>→ one repair pass"]
+    E --> G[Ranked, section-balanced selection]
+    F --> G
+    G --> H["Run folder: MCQs, metrics,<br/>rejections, config, environment"]
 ```
 
-Override pipeline settings with a JSON file (`--config cfg.json`), using any field of `PipelineConfig`, e.g. `{"relevance_threshold": 0.4, "mcq_target": 20}`.
+| Stage | Module | Models (pinned to Hub commits in [`config.py`](src/mcqgen/config.py)) |
+|---|---|---|
+| Ingest / extract | `ingest.py`, `extract.py` | PyMuPDF, python-docx, optional RapidOCR |
+| Enrich | `enrich.py` | spaCy `en_core_web_sm`, KeyBERT, `dslim/bert-base-NER`, `all-MiniLM-L6-v2` |
+| Generate (classic) | `generate.py` | `valhalla/t5-small-qg-hl`, MiniLM, WordNet |
+| Generate (LLM, experimental) | `llm_generate.py`, `serving.py` | Qwen3.5-4B and Gemma 4 E2B, Q4_K_M GGUF via llama.cpp `llama-server` |
+| Evaluate | `metrics.py`, `evaluate.py` | reference-free: yield, coverage, position, overlap, leakage, duplicates |
 
-### Presets (M1)
+All models are pretrained and used for inference only; nothing is fine-tuned. Design details: [`docs/PROJECT_ARCHITECTURE.md`](docs/PROJECT_ARCHITECTURE.md).
+
+## Install
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12.
+
+```bash
+git clone https://github.com/GITHUB_USER/mcqgen && cd mcqgen
+uv sync                    # locked environment from uv.lock (CPU-only PyTorch)
+uv sync --extra ocr        # optional: OCR for scanned PDFs
+```
+
+The first run downloads about 0.7 GB of models into `models/` inside the project. Set `MCQGEN_MODELS_DIR` to put them elsewhere (an explicit `HF_HOME` always wins).
+
+## Usage
+
+```bash
+uv run mcqgen run lecture.pdf                                     # → outputs/lecture/final_mcqs.json
+uv run mcqgen run lecture.pdf --config configs/classic-fixed.json # the M1 pipeline
+uv run mcqgen eval data/open/wikipedia/*.txt --config configs/classic-fixed.json --label my-exp
+uv run mcqgen score runs/<run-folder>                             # metrics for any saved run
+uv run mcqgen run lecture.pdf -v --log-json                       # one JSON log object per line
+```
+
+### Configuration
+
+Presets are JSON files that override any field of `PipelineConfig` (`--config file.json`):
 
 | Config | What it is |
 |---|---|
-| `configs/classic.json` | The 2025 pipeline, unchanged (the baseline; the default). |
-| `configs/classic-fixed.json` | Same models with every M1 fix on: robust ingestion (type sniffing, typed errors, layout headers, OCR fallback), verbatim noun-phrase answers, centroid relevance, ranked section-by-section selection, document-wide distractors without answer overlap. |
-| `configs/ablations/*.json` | One group of fixes each, to measure fixes separately. |
+| [`configs/classic.json`](configs/classic.json) | The 2025 pipeline, unchanged: the baseline and the default |
+| [`configs/classic-fixed.json`](configs/classic-fixed.json) | M1: robust ingestion, verbatim noun-phrase answers, centroid relevance, ranked section-by-section selection, document-wide distractors without answer overlap |
+| [`configs/ablations/*.json`](configs/ablations/) | One group of M1 fixes each, to measure them separately |
+| [`configs/llm-verify.json`](configs/llm-verify.json) | M2, **experimental**: LLM generator with a cross-family verifier |
+
+### Experimental: local LLM generator (M2)
+
+`configs/llm-verify.json` replaces T5 with Qwen3.5-4B, which writes one item per passage under a JSON schema (stem, 4 options, key, rationale, verbatim evidence quote). Items then pass local checks: the quote really is in the passage, the options are distinct, no wrong option overlaps the key, the answer doesn't leak into the stem. Then Gemma 4 E2B, a different model family, answers each item from the passage; disagreement rejects the item. Failed items get one repair attempt with the reason as feedback. Only one model is resident at a time, because the development laptop has about 4.7 GB of free RAM.
+
+It needs llama.cpp's `llama-server` and two GGUF files (~5.6 GB): `uv sync --group bench && uv run python benchmarks/m0/download.py`. The default binary paths in `config.py` are the Windows builds it was developed with.
+
+**Status:** smoke-tested only (see [M2 status](#m2-status)); no quality claim is made for it yet.
+
+## Evaluation and reproducibility
+
+- **Reproducible baseline:** `src/mcqgen` reproduces the 2025 notebook's sentence selection and all of its questions and answers (`pytest -m slow`; local only, because it needs the course PDFs). The notebook chose distractors non-deterministically; the package seeds them.
+- **Self-describing runs:** `mcqgen eval` writes `config.json`, `environment.json` (package versions, resolved model commits, git commit), per-document and aggregate metrics, every stage artifact, and `rejections.json` (*why* each sentence did not become a question).
+- **Open corpus:** 30 English Wikipedia articles under CC BY-SA 4.0 in [`data/open/wikipedia/`](data/open/wikipedia/) (titles, revision ids and attribution in `manifest.json`), rebuilt by `tools/build_open_corpus.py`.
+- **Human rating kit:** blind batch builder, single-file HTML labeller, and a scorer with bootstrap CIs and Fisher exact tests ([`tools/label/`](tools/label/); rubric in [`docs/GOLD_SET_GUIDE.md`](docs/GOLD_SET_GUIDE.md)).
+- **Hardware budget (M0):** measured tokens/s, peak RAM and item quality for Qwen3.5 0.8B/2B/4B and Gemma 4 E2B on CPU and integrated-GPU Vulkan, plus faster-whisper ASR (7.2 % WER on a LibriSpeech sample, `small`) and Kokoro TTS: [`results/m0_feasibility/`](results/m0_feasibility/README.md). Main findings: on single-channel RAM, generation speed is bandwidth-bound (~12–15 GB/s effective for every model); only the 4B model wrote usable items; schema-valid output is not the same as usable output.
 
 ```bash
-uv run mcqgen run lecture.pdf --config configs/classic-fixed.json
-uv sync --extra ocr        # optional: OCR for scanned PDFs (RapidOCR)
+uv run pytest              # fast suite, no model downloads
+uv run pytest -m slow      # reproduction test vs the 2025 run (needs the local course files)
+uv run python tools/fuzz_ingest.py --make
+uv run python tools/compare_runs.py runs/<A> runs/<B>
 ```
 
-## Data and licensing
+## Engineering notes
 
-The three 2025 course PDFs and every file containing text extracted from them (`legacy/*.json`, `results/baseline/`, notebook outputs) are **kept locally and never committed**: their redistribution rights are unconfirmed. Tests that need them skip in a fresh clone, and `tools/check_no_course_data.py` (run in CI) fails if any of them become tracked. Notebooks are committed without outputs through a git clean filter; enable it once per clone:
+- `uv.lock` pins the environment. CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs a course-data guard, `uv sync --locked`, `ruff` and the fast test suite.
+- **Course material never enters git.** The 2025 lecture PDFs and anything extracted from them stay local; [`tools/check_no_course_data.py`](tools/check_no_course_data.py) fails CI if one becomes tracked, and tests that need them skip in a fresh clone.
+- The LLM path is tested without models through a scripted fake `llama-server` ([`tests/test_llm_generate.py`](tests/test_llm_generate.py)).
+- Notebooks are committed without outputs through a git clean filter. Enable it once per clone:
+  ```bash
+  git config filter.nbstrip.clean "python tools/nbstrip.py"
+  git config filter.nbstrip.smudge cat
+  ```
 
-```bash
-git config filter.nbstrip.clean "python tools/nbstrip.py"
-git config filter.nbstrip.smudge cat
-```
-
-The openly licensed evaluation corpus is `data/open/wikipedia/`: 30 English Wikipedia articles (CC BY-SA 4.0; titles, revision ids and attribution in `manifest.json`), fetched by `tools/build_open_corpus.py`.
-
-## Robustness and human rating
-
-```bash
-uv run python tools/fuzz_ingest.py --make    # 115 hostile/unusual files + open corpus as TXT/PDF/DOCX → results/m1_robustness/
-uv run python tools/label/make_batch.py runs/<A> runs/<B> --per-run 30 --out data/labels/batch.json
-# open tools/label/label.html, rate, export; then:
-uv run python tools/label/score_labels.py data/labels/batch.json data/labels/labels.json
-uv run python tools/compare_runs.py runs/<A> runs/<B>     # automatic metrics side by side
-```
-
-Rating rubric: [`docs/GOLD_SET_GUIDE.md`](docs/GOLD_SET_GUIDE.md).
-
-## Layout
+## Repository layout
 
 ```
-src/mcqgen/        package: config · settings · schemas · extract · ingest · enrich · generate · pipeline · metrics · evaluate · cli
-configs/           presets: classic (2025 baseline), classic-fixed (M1), ablations/
-tests/             unit tests + slow reproduction test against legacy/
-benchmarks/m0/     hardware feasibility spike: local LLM/VLM, ASR, TTS, encoders (see results/m0_feasibility/)
-tools/             git filter for notebooks, course-data guard
-data/              inputs (course PDFs are local-only, see data/README.md)
-legacy/            the original 2025 notebook and quiz app (frozen reference)
-experiments/       archived 2025 development notebooks
-results/           recorded results (baseline is local-only; M0 feasibility is committed)
-docs/              Phase 1 reports and the transformation roadmap
+src/mcqgen/     package: config, settings, schemas, ingest, extract, enrich, generate,
+                llm_generate, serving, pipeline, metrics, evaluate, models, cli
+configs/        presets and ablations
+tests/          unit tests (fake model server for the LLM path) + slow reproduction test
+tools/          open-corpus builder, fuzzer, run comparison, rating kit, CI guards
+benchmarks/m0/  hardware feasibility scripts (LLM, VLM, ASR, TTS, encoders)
+results/        M0 feasibility, M1 quality and robustness (numbers only)
+data/           open corpus, rating batch and labels
+docs/           architecture, rating guide, transformation roadmap
+legacy/         the 2025 notebook and quiz app (frozen baseline)
+experiments/    the 2025 team's dated development notebooks
 ```
 
-## Evaluation
+## M2 status
 
-`mcqgen eval` writes a self-describing run folder: config, environment (package versions, resolved model commits, git commit), per-document and aggregate metrics, and every stage artifact, including `rejections.json`, which records *why* each sentence did not become a question. The metrics are reference-free (coverage, option validity, answer leakage, distractor quality, yield). Reference-based metrics and a human-labelled gold set are planned for M1–M2.
+M2_STATUS_PLACEHOLDER
 
-## Benchmarks (M0)
+## Limitations
 
-```bash
-uv sync --group bench
-uv run python benchmarks/m0/download.py          # ~9 GB of models, SHA256-verified, into models/
-uv run python benchmarks/m0/bench_llm.py --model qwen3.5-4b --backend cpu --vision
-uv run python benchmarks/m0/bench_asr.py --model small
-uv run python benchmarks/m0/bench_tts.py
-uv run python benchmarks/m0/bench_encoders.py
-uv run python benchmarks/m0/report.py            # Markdown tables from results/m0_feasibility/*.json
-```
+- The classic generator is T5-small (2020): questions can be vague or ungrammatical, and distractors are often near-synonyms or of a different type. M1 fixed structural defects, not language quality.
+- Human evaluation so far covers 20 of 60 items from one rater; no significant quality improvement is claimed.
+- Metrics are reference-free; there is no reference-based score against a gold set yet.
+- English only. The LLM path is slow on the development laptop (~40 s per item) and Windows-first in its default binary paths.
+- The original Tkinter quiz app in `legacy/` is Windows-only and ships without its sound files (their licence is unknown); it runs silently.
 
-## Quiz app
+## Roadmap
 
-The original Tkinter app (Windows only) reads `final_mcqs.json` from its working directory. Output from `mcqgen run` uses the same format:
+Next (M2): finish the 60-item human rating; evaluate the LLM generator against `classic-fixed` on the open corpus; add a second rater. Later milestones (figures from slides, recorded lectures via ASR, a tutor mode) are planned in [`docs/PROJECT_TRANSFORMATION_ROADMAP.md`](docs/PROJECT_TRANSFORMATION_ROADMAP.md), against the measured hardware budget.
 
-```bash
-uv sync --extra app
-copy outputs\ex1\final_mcqs.json legacy\      # optional: quiz on a fresh run
-cd legacy && uv run python app.py
-```
+## Contribution and credits
+
+- **2025 course project** (`legacy/`, `experiments/`): notebook pipeline and Tkinter quiz app, built by a three-person team for a university NLP course: **Yasmin Walid, Ahmed Rusrus, Jasser Medhat**.
+- **2026 rebuild** (everything else: the `mcqgen` package, baseline reproduction, M1 fixes and ablations, ingestion hardening and fuzzing, open corpus, evaluation harness, rating kit and ratings, M0 benchmarks, the M2 generator, CI): **Yasmin Walid**.
+- Models belong to their authors and are downloaded from their sources at runtime, not redistributed. The Wikipedia articles are by Wikipedia contributors (CC BY-SA 4.0).
+
+## License
+
+Code: [MIT](LICENSE). `data/open/wikipedia/`: CC BY-SA 4.0, see its `manifest.json`.

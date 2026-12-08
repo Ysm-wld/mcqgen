@@ -7,7 +7,15 @@ import urllib.error
 import pytest
 
 from mcqgen import serving
-from mcqgen.llm_generate import complete_sentences, remap_option_letters
+from mcqgen.llm_generate import (
+    FEEDBACK,
+    OPTION_MAX_CHARS,
+    REJECT_TRUNCATED,
+    GeneratedItem,
+    complete_sentences,
+    local_failures,
+    remap_option_letters,
+)
 from mcqgen.serving import LlamaServer, ServingError
 
 # order[new_pos] = old_pos: old option A moves to position C, old B to position A, ...
@@ -26,6 +34,28 @@ def test_lowercase_and_plural_option_words():
 def test_non_references_are_left_alone():
     text = "A switch (A layer-2 device) is not a hub. Plan B failed."
     assert remap_option_letters(text, ORDER) == text
+
+
+def test_numbered_references_become_the_letters_shown():
+    # seen in a real run: "Option 2 describes ..., while Option 3 ..."
+    assert remap_option_letters("Option 2 is wrong, while Option 3 is unrelated.", ORDER) == (
+        "Option A is wrong, while Option D is unrelated.")
+
+
+def test_numbers_outside_option_references_are_left_alone():
+    text = "Ethernet uses 2 wires; option 7 is not a thing; (3 devices)."
+    assert remap_option_letters(text, ORDER) == text
+
+
+def test_field_at_length_cap_is_rejected_as_truncated():
+    passage = "A switch forwards a frame only to the destination port."
+    base = {"stem": "What does a switch do with a frame?", "answer_index": 0,
+            "rationale": "Stated in the passage.", "evidence_quote": passage}
+    ok = GeneratedItem(options=["forwards it to one port", "floods it", "drops it", "routes it"], **base)
+    cut = GeneratedItem(options=["x" * OPTION_MAX_CHARS, "floods it", "drops it", "routes it"], **base)
+    assert REJECT_TRUNCATED not in local_failures(ok, passage)
+    assert REJECT_TRUNCATED in local_failures(cut, passage)
+    assert REJECT_TRUNCATED in FEEDBACK  # so the repair prompt can explain it
 
 
 def test_identity_order_changes_nothing():
