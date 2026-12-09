@@ -1,7 +1,7 @@
 """Fetch the openly licensed evaluation corpus (English Wikipedia, CC BY-SA 4.0).
 
-    uv run python tools/build_open_corpus.py            # fetch articles not yet present
-    uv run python tools/build_open_corpus.py --render   # also write PDF/DOCX renderings
+    uv run python data/open/build_corpus.py            # fetch articles not yet present
+    uv run python data/open/build_corpus.py --render   # also write PDF/DOCX renderings
 
 Articles are stored as UTF-8 text under data/open/wikipedia/ with section headings on
 their own lines, plus manifest.json (title, revision id, URL, retrieval date, license)
@@ -22,7 +22,7 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "open" / "wikipedia"
 RENDERED = ROOT / "data" / "open" / "rendered"
 API = "https://en.wikipedia.org/w/api.php"

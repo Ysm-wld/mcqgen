@@ -4,7 +4,7 @@ The 2025 notebooks' saved outputs quote the course PDFs, whose redistribution ri
 unconfirmed (data/README.md). The files on disk keep their outputs; only the committed
 copy is stripped. Enable once per clone:
 
-    git config filter.nbstrip.clean "python tools/nbstrip.py"
+    git config filter.nbstrip.clean "python experiments/nbstrip.py"
     git config filter.nbstrip.smudge cat
 """
 

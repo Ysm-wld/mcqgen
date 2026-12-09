@@ -115,5 +115,16 @@ def score(directory: Annotated[Path, typer.Argument(exists=True, file_okay=False
     typer.echo(json.dumps(score_artifacts(directory), indent=2))
 
 
+@app.command()
+def compare(
+    runs: Annotated[list[Path], typer.Argument(exists=True, file_okay=False)],
+    per_doc: Annotated[bool, typer.Option("--per-doc", help="Add one row per document")] = False,
+) -> None:
+    """Compare the aggregate metrics of `mcqgen eval` run folders (Markdown table)."""
+    from .compare import compare_table
+
+    typer.echo(compare_table(list(runs), per_doc))
+
+
 if __name__ == "__main__":
     app()

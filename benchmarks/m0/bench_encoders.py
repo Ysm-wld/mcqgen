@@ -2,7 +2,7 @@
 
     uv run python benchmarks/m0/bench_encoders.py
 
-Quantifies roadmap items P1/P2: the baseline encodes one sentence per call (to stay
+Quantifies two costs: the baseline encodes one sentence per call (to stay
 bit-identical with the 2025 run) and runs KeyBERT + NER on every sentence.
 """
 

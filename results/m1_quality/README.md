@@ -1,6 +1,6 @@
 # M1 results: quality fixes, robust ingestion, open corpus
 
-*Runs of 2026-11-02/03. Each folder holds `metrics.json`, `config.json` and `environment.json` of one `mcqgen eval` run (numbers only; the question texts stay in `runs/`). Regenerate the tables with `uv run python tools/compare_runs.py runs/<A> runs/<B> ...`.*
+*Runs of 2026-11-02/03. Each folder holds `metrics.json`, `config.json` and `environment.json` of one `mcqgen eval` run (numbers only; the question texts stay in `runs/`). Regenerate the tables with `uv run mcqgen compare runs/<A> runs/<B> ...`.*
 
 All runs use the same 2020-era models as the baseline (T5-small QG, MiniLM, spaCy). M1 changes **only how they are used**; new models come in M2.
 
@@ -79,11 +79,11 @@ Reading it:
 
 7 items were accepted or corrected so far (`data/labels/labels_m1_gold.json`).
 
-Batch: `data/labels/batch_m1.json`: 60 items, 30 from each open-corpus run, shuffled and blind. Rate them with `tools/label/label.html` (rubric: [`docs/GOLD_SET_GUIDE.md`](../../docs/GOLD_SET_GUIDE.md)), then `tools/label/score_labels.py` un-blinds the ratings and reports acceptable / answerable / key-correct rates per system with 95 % CIs. Accepted and corrected items become the first gold items.
+Batch: `data/labels/batch_m1.json`: 60 items, 30 from each open-corpus run, shuffled and blind. Rate them with `benchmarks/rating/label.html` (rubric: [`docs/GOLD_SET_GUIDE.md`](../../docs/GOLD_SET_GUIDE.md)), then `benchmarks/rating/score_labels.py` un-blinds the ratings and reports acceptable / answerable / key-correct rates per system with 95 % CIs. Accepted and corrected items become the first gold items.
 
 ## M1 exit criteria
 
-| Criterion (roadmap §6) | Status |
+| Criterion | Status |
 |---|---|
 | `classic-fixed` beats baseline: yield ≥ 0.5, coverage ≥ 0.7, overlap < 5 % | ✅ on both the course PDFs and the open corpus (coverage as attainable coverage) |
 | Fuzz corpus clean | ✅ 115 / 115 |

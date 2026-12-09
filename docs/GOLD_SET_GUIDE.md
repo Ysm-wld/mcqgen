@@ -1,16 +1,16 @@
 # Rating guide (gold set and human evaluation)
 
-Human ratings are the project's ground truth: they decide whether a change really made questions better (roadmap EV-1, EV-2), and they calibrate the automatic judge later (EV-3). This page keeps ratings consistent across sessions and raters.
+Human ratings are the project's ground truth: they decide whether a change really made questions better, and they calibrate the automatic judge later (EV-3). This page keeps ratings consistent across sessions and raters.
 
 ## Workflow
 
 ```bash
 # 1. Build a blind batch from two or more eval runs (open corpus only; batches are committed)
-uv run python tools/label/make_batch.py runs/<run-A> runs/<run-B> --per-run 30 --out data/labels/batch_m1.json
-# 2. Open tools/label/label.html in a browser, load the batch, rate, then "Export ratings"
+uv run python benchmarks/rating/make_batch.py runs/<run-A> runs/<run-B> --per-run 30 --out data/labels/batch_m1.json
+# 2. Open benchmarks/rating/label.html in a browser, load the batch, rate, then "Export ratings"
 #    and save the file as data/labels/labels_m1.json
 # 3. Un-blind and summarise (per-run rates with 95 % bootstrap CIs) and extract gold items
-uv run python tools/label/score_labels.py data/labels/batch_m1.json data/labels/labels_m1.json
+uv run python benchmarks/rating/score_labels.py data/labels/batch_m1.json data/labels/labels_m1.json
 ```
 
 Progress is kept in the browser, so a batch can be rated over several sittings. Expect roughly 30–60 seconds per item.

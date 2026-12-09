@@ -3,7 +3,7 @@
 These need no gold labels, so they work on any document, including the saved legacy
 run. They measure *structural* quality (are the options well formed, is the answer given
 away, is the whole document covered). They do not measure whether a question is
-pedagogically good; that needs the gold set planned for Phase 3.
+pedagogically good; that needs a human-rated gold set.
 """
 
 from __future__ import annotations

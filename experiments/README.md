@@ -15,7 +15,7 @@ original names (listed below) to make the order and purpose clear. Their content
 | `2025-06-01_three_stage_scripts_strict_variant.ipynb` | `Final/NLP-main/final_project.ipynb` | The three final stages as plain cells ("USE THIS ONE FOR STEP n"). All functions are AST-identical to `final_notebook.ipynb`. | Kept only because cell 4 holds a unique commented-out **"strict filtering"** Stage-3 variant. Has hard-coded `C:\Users\RusRus\...` paths. |
 | `cleaned_output.txt`, `context_summary.txt` | `Final_Project/` | Stage-1 outputs for `netex.pdf`, read by the two 2025-05-30 pipeline drafts. | Not exactly reproducible by any surviving cleaner, so they are preserved. Local only: git-ignored because they quote course material. |
 
-The notebooks are committed **without their saved outputs**, which quote the course PDFs (see `tools/nbstrip.py`). Local copies keep the outputs.
+The notebooks are committed **without their saved outputs**, which quote the course PDFs (see `nbstrip.py`). Local copies keep the outputs.
 
 ## Running an experiment
 

@@ -41,7 +41,7 @@ All LLM runs: llama.cpp b12032, Q4_K_M weights, 4096 context, temperature 0 unle
 
 **Qwen3.5-2B note:** failing worse than the 0.8B model is unexpected and may be specific to this GGUF build or its chat template. Not investigated further.
 
-### Second model as an independent checker (roadmap ADV-1)
+### Second model as an independent checker 
 
 Gemma 4 E2B answers each generated item from the passage with one letter (no schema needed).
 
@@ -75,7 +75,7 @@ Mean RTF **0.49** (speech generated ~2× faster than it plays), load 1.3 s, 0.4 
 |---|---|---|---|---|
 | 74 sentences/s | 320 sentences/s | **4.3×** | 52 ms/sentence | 46 ms/sentence |
 
-Confirms roadmap P1/P2: the baseline spends ~100 ms per sentence on KeyBERT + NER for every sentence, ~75 % of which the relevance filter then discards.
+Confirms the encoder cost: the baseline spends ~100 ms per sentence on KeyBERT + NER for every sentence, ~75 % of which the relevance filter then discards.
 
 ### Integrated GPU (Vulkan) vs CPU
 
@@ -83,7 +83,7 @@ Prompt processing **1.4–2.1× faster**, generation +0–11 % (bandwidth-bound 
 
 ## Budget: provisional targets vs measured reality
 
-| Roadmap target (§7.5–7.6, provisional) | Measured on this laptop | Verdict |
+| Target (provisional) | Measured on this laptop | Verdict |
 |---|---|---|
 | 10 verified MCQs in ≤ 5 min (`balanced`) | Qwen3.5-4B: ~41 s/item + checker ~3 s → 10 items ≈ **7.5 min**, ~11 min with 1.5× over-generation | ❌ revise to **≤ 12 min**, run as a background job with progress |
 | Describe one figure ≤ 45 s | 34 s (simple synthetic figure) | ✅ (re-test on real slides in M3) |
@@ -111,4 +111,4 @@ Prompt processing **1.4–2.1× faster**, generation +0–11 % (bandwidth-bound 
 * Background apps varied slightly between runs; free-RAM figures are snapshots.
 * All Qwen runs disabled thinking through the chat template (`enable_thinking: false`). `--reasoning off` was added to the server command afterwards for Gemma; no Qwen run used it.
 * The Gemma generator run and the earlier 2B runs were overwritten by reruns with identical settings; the files here are the final ones.
-* Not measured: Parakeet ASR (optional in the roadmap), OpenVINO encoders, Qwen3.5-9B / Gemma 4 E4B (would not fit in free RAM).
+* Not measured: Parakeet ASR (optional), OpenVINO encoders, Qwen3.5-9B / Gemma 4 E4B (would not fit in free RAM).

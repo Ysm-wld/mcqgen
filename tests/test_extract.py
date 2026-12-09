@@ -23,7 +23,7 @@ def test_stage1_reproduces_legacy_output(ex1_pdf, legacy_sections):
         ("a) first item", False),
         ("the hub relays information to every connected host.", False),
         # Known misfire kept in the baseline (audit §5.2): a sentence continuation
-        # ending in ':' becomes a section header. Phase 3 replaces this heuristic.
+        # ending in ':' becomes a section header. Robust ingestion replaces this heuristic.
         ("activities are:", True),
     ],
 )

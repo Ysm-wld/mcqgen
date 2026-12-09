@@ -1,12 +1,12 @@
-"""Build a blind labelling batch from `mcqgen eval` run folders (roadmap EV-1 / EV-2).
+"""Build a blind labelling batch from `mcqgen eval` run folders for blind human rating.
 
-    uv run python tools/label/make_batch.py runs/*_m1-open-baseline runs/*_m1-open-classic_fixed \
+    uv run python benchmarks/rating/make_batch.py runs/*_m1-open-baseline runs/*_m1-open-classic_fixed \
         --per-run 30 --out data/labels/batch_m1.json
 
 Samples up to --per-run items from each run (spread over documents), shuffles them
 together and hides which run produced each item, so ratings are blind. The mapping to
 runs is written to a separate `<out>.key.json`, read only by `score_labels.py`.
-Open tools/label/label.html in a browser and load the batch file there.
+Open benchmarks/rating/label.html in a browser and load the batch file there.
 Use only openly licensed inputs here: batches are meant to be committed.
 """
 

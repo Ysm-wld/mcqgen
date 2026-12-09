@@ -110,7 +110,7 @@ Before choosing models, I measured them on the development laptop (i7-1255U, one
 - **Reproducible baseline.** The package reproduces the 2025 notebook's sentence selection and every question and answer (`pytest -m slow`). Distractor choice, unseeded in 2025, is now seeded.
 - **Self-describing runs.** `mcqgen eval` writes config, environment (package versions, resolved model commits, git commit), per-document and aggregate metrics, every stage artifact, and `rejections.json` explaining why each sentence did not become a question.
 - **Testable LLM code.** The generate → check → verify → repair loop is unit-tested against a scripted fake `llama-server`, so CI needs no models. Real runs exposed defects that are now fixed and covered by tests: rationale option references broken by shuffling, fields cut off by schema length caps (now rejected and repaired), and out-of-memory HTTP 500s from the model server (now retried once).
-- **Data governance.** The 2025 course PDFs' redistribution rights are unconfirmed, so they and anything derived from them never enter git; [`tools/check_no_course_data.py`](tools/check_no_course_data.py) fails CI if one becomes tracked. Evaluation uses an openly licensed corpus with per-article attribution.
+- **Data governance.** The 2025 course PDFs' redistribution rights are unconfirmed, so they and anything derived from them never enter git; [a test](tests/test_no_course_data.py) fails CI if one becomes tracked. Evaluation uses an openly licensed corpus with per-article attribution.
 - **Locked, CPU-only environment.** `uv.lock` pins every dependency, with PyTorch from the CPU index; CI runs `uv sync --locked`, `ruff` and the test suite.
 
 ## Quick start
@@ -129,7 +129,7 @@ The first run downloads ~0.7 GB of models into `models/` (override with `MCQGEN_
 ```bash
 uv run mcqgen eval data/open/wikipedia/*.txt --config configs/classic-fixed.json --label my-exp
 uv run mcqgen score runs/<run-folder>           # metrics for any saved run
-uv run python tools/compare_runs.py runs/<A> runs/<B>
+uv run mcqgen compare runs/<A> runs/<B>
 uv run pytest                                   # fast suite, no model downloads
 ```
 
@@ -167,7 +167,7 @@ The verifier is not sufficient on its own. It passed one item whose distractor "
 ## Roadmap
 
 1. **M2:** finish the 60-item human rating with a second rater; evaluate the LLM generator against `classic-fixed` on the open corpus.
-2. **M3+:** questions from slide figures (vision model), from recorded lectures (ASR), and a grounded tutor mode, each planned against the measured hardware budget ([plan](docs/PROJECT_TRANSFORMATION_ROADMAP.md)).
+2. **M3+:** questions from slide figures (vision model), from recorded lectures (ASR), and a grounded tutor mode, each planned against the measured hardware budget.
 
 ## Repository layout
 
@@ -175,11 +175,10 @@ The verifier is not sufficient on its own. It passed one item whose distractor "
 src/mcqgen/     the package (ingest · extract · enrich · generate · llm_generate · serving · metrics · evaluate · cli)
 configs/        presets and ablations
 tests/          unit tests, fake model server, slow reproduction test
-tools/          corpus builder, fuzzer, run comparison, rating kit, CI guards
-benchmarks/m0/  hardware feasibility scripts (LLM, VLM, ASR, TTS, encoders)
+benchmarks/     m0/ hardware feasibility (LLM, VLM, ASR, TTS, encoders) · robustness/ fuzzing · rating/ blind human rating kit
 results/        M0 feasibility · M1 quality and robustness
 data/           open corpus, rating batch and labels
-docs/           architecture, rating guide, roadmap
+docs/           architecture, rating guide
 legacy/         the 2025 notebook and quiz app (frozen baseline)
 experiments/    the 2025 team's development notebooks
 ```

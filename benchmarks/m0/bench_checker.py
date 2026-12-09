@@ -1,4 +1,4 @@
-"""Second-model checker role (roadmap ADV-1): can a different model family answer the items?
+"""Second-model checker role: can a different model family answer the items?
 
     uv run python benchmarks/m0/bench_checker.py --items llm_qwen3.5-4b_cpu --checker gemma-4-e2b
 

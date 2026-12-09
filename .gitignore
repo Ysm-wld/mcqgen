@@ -34,6 +34,6 @@ experiments/context_summary.txt
 # Downloaded model weights and benchmark assets
 models/
 
-# Generated test inputs (tools/fuzz_ingest.py --make)
+# Generated test inputs (benchmarks/robustness/fuzz_ingest.py --make)
 data/fuzz/
 data/open/rendered/

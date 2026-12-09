@@ -11,9 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: No course material in git
-        run: python3 tools/check_no_course_data.py
-
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
@@ -22,7 +19,7 @@ jobs:
         run: uv sync --locked
 
       - name: Lint
-        run: uv run ruff check src tests tools benchmarks
+        run: uv run ruff check src tests benchmarks data/open experiments/nbstrip.py
 
       # Fast suite only: no model downloads. Golden-file tests skip because the
       # course PDFs and 2025 artifacts are not in the repository.

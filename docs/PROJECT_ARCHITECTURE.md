@@ -1,6 +1,6 @@
 # Project Architecture
 
-*Phase 1, 2026-11-01. Describes the system as implemented. Two implementations exist with identical behaviour up to distractor choice: the 2025 notebook (`legacy/final_notebook.ipynb`) and its port (`src/mcqgen/`, written 2026-11-01). Where they differ, both are stated. Nothing here is planned or invented.*
+*2026-11-01. Describes the system as implemented. Two implementations exist with identical behaviour up to distractor choice: the 2025 notebook (`legacy/final_notebook.ipynb`) and its port (`src/mcqgen/`, written 2026-11-01). Where they differ, both are stated. Nothing here is planned or invented.*
 
 ---
 

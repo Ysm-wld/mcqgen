@@ -1,7 +1,7 @@
-"""Robustness slice for ingestion (roadmap CF-7 / EV-4).
+"""Robustness slice for ingestion: hostile and malformed input files.
 
-    uv run python tools/fuzz_ingest.py --make     # (re)create data/fuzz/ and the open-corpus renderings
-    uv run python tools/fuzz_ingest.py            # run robust ingestion on every file, write the report
+    uv run python benchmarks/robustness/fuzz_ingest.py --make     # (re)create data/fuzz/ and the open-corpus renderings
+    uv run python benchmarks/robustness/fuzz_ingest.py      # run robust ingestion on every file, write the report
 
 Each synthetic file has an expected outcome: "ok" (sections with text, possibly with a
 warning) or the IngestError code it must raise. The open-corpus articles (TXT, PDF, DOCX)
@@ -22,7 +22,7 @@ import traceback
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FUZZ = ROOT / "data" / "fuzz"
 OPEN_TXT = ROOT / "data" / "open" / "wikipedia"
 OPEN_RENDERED = ROOT / "data" / "open" / "rendered"
@@ -171,7 +171,7 @@ def make() -> None:
             f.write(chunk)
     (FUZZ / "unicode_mix.txt").write_text(text[:2500] + "\n\nArrows → ⇒, math ∑ ∫, emoji 🧪📡, CJK 网络.",
                                           encoding="utf-8")
-    subprocess.run([sys.executable, str(ROOT / "tools" / "build_open_corpus.py"), "--render"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "data" / "open" / "build_corpus.py"), "--render"], check=True)
     print(f"fuzz corpus written to {FUZZ}")
 
 

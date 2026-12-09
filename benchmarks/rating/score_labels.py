@@ -1,6 +1,6 @@
-"""Un-blind exported ratings and summarise them per run (roadmap EV-2), with 95 % CIs.
+"""Un-blind exported ratings and summarise them per run, with 95 % CIs.
 
-    uv run python tools/label/score_labels.py data/labels/batch_m1.json data/labels/labels_m1.json
+    uv run python benchmarks/rating/score_labels.py data/labels/batch_m1.json data/labels/labels_m1.json
 
 Also writes the gold items: those rated acceptable as is, or with a corrected question.
 """
