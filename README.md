@@ -9,21 +9,25 @@
 ![Runs on CPU](https://img.shields.io/badge/runs%20on-CPU%20only-lightgrey)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+![Same models, before and after: valid items 0.29 to 1.00, sections covered 0.51 to 1.00, overlapping options 42 percent to 0](docs/images/overview.png)
+
 </div>
 
 `mcqgen` turns lecture material (PDF, DOCX, TXT) into multiple-choice quizzes. It began as a 2025 university NLP course project. I rebuilt it in 2026 as a tested Python package whose original pipeline is kept as a **frozen, reproducible baseline**, so every improvement since is a measured delta against it rather than a claim.
+
+**Contents:** [Highlights](#highlights) · [How it works](#how-it-works) · [Results](#results) · [Quick start](#quick-start) · [LLM generator status](#m2-status-llm-generator-experimental) · [Limitations](#limitations) · [Credits](#credits)
 
 ## Highlights
 
 | | |
 |---|---|
-| 📈 **Measured improvement** | On 30 unseen Wikipedia articles: yield **0.29 → 1.00**, attainable section coverage **0.51 → 1.00**, wrong options overlapping the answer **42 % → 0 %**, duplicate answers **29 → 0**, with the same models |
-| 🔬 **Ablation study** | Six independent fix groups, each switchable by config and measured alone and together; shows which fixes interact and which work alone |
-| 🛡️ **Hardened ingestion** | **115 / 115** hostile files handled (corrupt, encrypted, image-only, mislabelled, 51 MB, 350 pages): 0 crashes, typed errors, OCR fallback |
-| 🤖 **Local LLM generator + verifier** | Qwen3.5-4B writes items under a JSON schema; Gemma 4 E2B, a different model family, independently answers each one; disagreements are rejected or repaired. All via llama.cpp, one model in RAM at a time |
-| ⚙️ **Hardware budgeting** | Measured tokens/s, peak RAM and output quality for 4 LLMs, ASR and TTS on a 16 GB single-channel laptop before choosing models |
-| 🧪 **Honest evaluation** | Blind human rating with bootstrap CIs and Fisher exact tests, reporting non-significant results as non-significant |
-| ✅ **Engineering discipline** | Locked environment (`uv`), 73 tests incl. a fake model server, CI with lint and a data-licensing guard, self-describing run folders |
+| **Measured improvement** | On 30 unseen Wikipedia articles: yield **0.29 → 1.00**, attainable section coverage **0.51 → 1.00**, wrong options overlapping the answer **42 % → 0 %**, duplicate answers **29 → 0**, with the same models |
+| **Ablation study** | Six independent fix groups, each switchable by config and measured alone and together; shows which fixes interact and which work alone |
+| **Hardened ingestion** | **115 / 115** hostile files handled (corrupt, encrypted, image-only, mislabelled, 51 MB, 350 pages): 0 crashes, typed errors, OCR fallback |
+| **Local LLM generator + verifier** | Qwen3.5-4B writes items under a JSON schema; Gemma 4 E2B, a different model family, independently answers each one; disagreements are rejected or repaired. All via llama.cpp, one model in RAM at a time |
+| **Hardware budgeting** | Measured tokens/s, peak RAM and output quality for 4 LLMs, ASR and TTS on a 16 GB single-channel laptop before choosing models |
+| **Honest evaluation** | Blind human rating with bootstrap CIs and Fisher exact tests, reporting non-significant results as non-significant |
+| **Engineering discipline** | Locked environment (`uv`), 73 tests incl. a fake model server, CI with lint and a data-licensing guard, self-describing run folders |
 
 **Stack:** Python · PyTorch · Hugging Face Transformers · sentence-transformers · spaCy · KeyBERT · llama.cpp (GGUF, Vulkan) · Qwen3.5 · Gemma 4 · Pydantic · Typer · PyMuPDF · RapidOCR · faster-whisper · pytest · ruff · uv · GitHub Actions
 
